@@ -1,0 +1,41 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# data, models, runs
+data/*
+!data/SOURCES.md
+!data/fixtures/
+models/
+mlruns/
+*.onnx
+*.engine
+*.fastq
+*.fastq.gz
+*.parquet
+!crates/rindkmer/tests/fixtures/*.parquet
+
+# rust
+target/
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+uv.lock
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# go
+go/**/bin/
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/
