@@ -4,9 +4,14 @@
 !.env.example
 
 # data, models, runs
-data/*
+# Raw reads never land in git; the manifest and label table do, so the subset is reproducible.
+data/**
 !data/SOURCES.md
 !data/fixtures/
+!data/fixtures/**
+!data/raw/
+!data/raw/manifest.tsv
+!data/raw/labels.tsv
 models/
 mlruns/
 *.onnx

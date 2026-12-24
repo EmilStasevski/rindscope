@@ -52,22 +52,29 @@ environmental medium         cheese_core [FOODON_00003841]
 So each sample carries a **variety-family label, a numeric ripening time, and a PDO identity** --
 the two targets in the one-liner, plus the grouping key needed to split without leakage.
 
-Cheese-family codes and run counts (cheese samples only, 2 484 runs):
+Cheese-family codes and run counts (cheese samples only, 2 296 runs over 44 PDO ids):
 
 | Code | Runs | Reading of the code |
 | --- | ---: | --- |
-| PLCF | 764 | pate lactique, croute fleurie (lactic-set, bloomy rind; goat cheeses) |
-| PPNC | 519 | pate pressee non cuite (pressed, uncooked) |
+| PLCF | 782 | pate lactique, croute fleurie (lactic-set, bloomy rind; goat cheeses) |
+| PPNC | 543 | pate pressee non cuite (pressed, uncooked) |
 | PMCL | 281 | pate molle, croute lavee (soft, washed rind) |
-| PPS | 311 | pressed/persillee variant -- **expansion not yet confirmed** |
+| PPS | 311 | blue-veined (persillee) -- see the evidence below |
 | PPC | 163 | pate pressee cuite (pressed, cooked) -- the Swiss-type class: Comte, Beaufort |
 | PMCF | 132 | pate molle, croute fleurie (soft, bloomy rind) |
 | PLCL | 84 | pate lactique, croute lavee |
 
 Plus 376 milk-only runs (raw, pasteurised, thermised, microfiltered), usable as a source class.
 The code expansions are inferred from French cheese technology and from the metadata (PPC samples
-sit in Bourgogne-Franche-Comte with ~278 d ripening, i.e. Comte). **`PPS` must be confirmed from
-the MetaPDOcheese publication before any of these names is used in a figure.**
+sit in Bourgogne-Franche-Comte with ~278 d ripening, i.e. Comte).
+
+`PPS` was read off its own metadata in the downloaded subset: every PPS sample sits in a French
+blue-cheese region, one PDO is ewe milk from Occitanie ripened 150-156 d (Roquefort), another is
+cow milk from Occitanie at 100 d (Bleu des Causses), the rest are Auvergne-Rhone-Alpes and
+Bourgogne-Franche-Comte (Bleu d'Auvergne, Fourme d'Ambert, Bleu de Gex), and the family's median
+pH is 7.14, which fits a blue. So the family is blue-veined; what the letters stand for is still
+unconfirmed and the acronyms must be checked against the MetaPDOcheese publication before any of
+them appears in a figure.
 
 Swiss-type focus is therefore honest as: *cooked pressed (PPC) vs the other families*, with the
 Swiss-type reading backed by region and ripening time, not by the project claiming "Emmental".
@@ -78,9 +85,45 @@ ENA/INSDC records are openly available for reuse; the obligation is citation, no
 Before publishing results, each study's own publication and any data-use statement must be cited in
 this file. That check is open for every row above.
 
-## Proposed starter subset (not downloaded)
+## Starter subset (downloaded 2026-12-24)
 
-Stratified over the 7 cheese families, 14 runs each = **98 runs**. Choosing the smallest run per
-family gives **2.8 GB**; a size-blind random draw of the same shape is about 5.8 GB. Stratification
-must also spread over distinct `AOP*` ids so that the leakage-safe split by PDO identity has enough
-groups per class.
+**98 runs, 196 FASTQ files, 3.66 GB, 27 414 208 reads** (ENA counts both mates), 2 x 251 bp
+paired-end 16S V3-V4 on Illumina. Every file's md5 matches ENA's published md5, every file passes
+`gzip -t`, and every R1 holds exactly half of ENA's `read_count` for its run.
+
+Reproduce it end to end:
+
+```bash
+cd py
+python scripts/fetch_ena_subset.py plan --per-family 14   # -> data/raw/manifest.tsv
+python scripts/fetch_ena_subset.py labels                 # -> data/raw/labels.tsv
+python scripts/fetch_ena_subset.py download --pause 2 --base-wait 15
+python scripts/fetch_ena_subset.py verify --read-counts
+```
+
+`data/raw/manifest.tsv` (run, sample, family, PDO id, site, read count, md5s) and
+`data/raw/labels.tsv` (the targets and covariates) are committed. The reads are not.
+
+| Family | Runs | PDO ids | Reads | Ripening days min/med/max | pH median |
+| --- | ---: | ---: | ---: | --- | ---: |
+| PPC (Swiss-type) | 14 | 3 | 3 528 580 | 90 / 210 / 300 | 5.66 |
+| PPNC | 14 | 9 | 4 168 046 | 20 / 78 / 159 | 6.89 |
+| PPS | 14 | 7 | 3 803 174 | 26 / 50 / 156 | 7.14 |
+| PMCL | 14 | 5 | 4 177 126 | 19 / 32 / 53 | 6.45 |
+| PMCF | 14 | 4 | 3 979 040 | 19 / 38 / 62 | 6.21 |
+| PLCL | 14 | 2 | 4 511 492 | 16 / 26 / 49 | 5.67 |
+| PLCF | 14 | 14 | 3 246 750 | 11 / 16 / 34 | 5.82 |
+
+Also per sample: rind vs core (50 / 48), milk source (77 cow, 17 goat, 4 ewe), milk treatment
+(83 raw, 15 treated), season (54 summer, 44 winter), 10 French regions, and the submitter's
+bacterial and fungal plate counts. Two PPS runs have no ripening time; they stay `None`, not 0.
+
+### Two constraints this subset imposes
+
+1. **Ripening time is a target, never a feature.** PPC ripens 90-300 d while every soft family
+   stays under 62 d, so any model given ripening time as an input would "predict" the family from
+   it. The feature table must exclude it, and `docs/results.md` must say so next to the numbers.
+2. **PLCL has 2 PDO ids and PPC has 3.** A split by PDO identity therefore leaves about one cheese
+   per class in the test set for those families, which caps how much a per-class metric can mean.
+   The full study has 44 PDO ids, so the fix is to widen those two families in a later pass rather
+   than to split by sample and pretend the metric is sound.
