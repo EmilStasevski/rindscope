@@ -1,0 +1,22 @@
+{
+  "features": {
+    "candidates": 703203,
+    "served": 8192
+  },
+  "full_model_reference": {
+    "balanced_accuracy": 0.582,
+    "macro_f1": 0.589
+  },
+  "onnx": {
+    "argmax_agreement": 1.0,
+    "bytes": 287211,
+    "max_probability_difference_vs_sklearn": 2.384185791015625e-07,
+    "opset": 18,
+    "path": "/home/emil/rindscope/models/kmer_classifier.onnx"
+  },
+  "served_model": {
+    "balanced_accuracy": 0.6326530612244897,
+    "macro_f1": 0.6380616414481833,
+    "top_k": 8192
+  }
+}

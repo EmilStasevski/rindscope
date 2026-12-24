@@ -1,0 +1,184 @@
+{
+  "models": [
+    {
+      "balanced_accuracy": 0.5158730158730159,
+      "macro_f1": 0.43333333333333335,
+      "model": "kmer_logreg_same_split"
+    },
+    {
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.13247863247863248,
+      "model": "lora_attention_mil",
+      "peak_vram_gib": 2.54,
+      "per_class": {
+        "PLCF": {
+          "f1-score": 0.46153846153846156,
+          "precision": 0.3,
+          "recall": 1.0,
+          "support": 3.0
+        },
+        "PLCL": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7.0
+        },
+        "PMCF": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3.0
+        },
+        "PMCL": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3.0
+        },
+        "PPC": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0.0
+        },
+        "PPNC": {
+          "f1-score": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0,
+          "support": 2.0
+        },
+        "PPS": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2.0
+        },
+        "accuracy": 0.25,
+        "macro avg": {
+          "f1-score": 0.11355311355311357,
+          "precision": 0.07142857142857142,
+          "recall": 0.2857142857142857,
+          "support": 20.0
+        },
+        "weighted avg": {
+          "f1-score": 0.10256410256410256,
+          "precision": 0.06499999999999999,
+          "recall": 0.25,
+          "support": 20.0
+        }
+      },
+      "seconds": 873.4,
+      "total_parameters": 117853704,
+      "trainable_parameters": 785160
+    }
+  ],
+  "protocol": "single stratified group split (not the 44-fold protocol of milestones 4-5)",
+  "split": {
+    "test_bags": 20,
+    "test_pdos": [
+      "AOP1",
+      "AOP13",
+      "AOP16",
+      "AOP26",
+      "AOP32",
+      "AOP41",
+      "AOP43",
+      "AOP7"
+    ],
+    "train_bags": 78,
+    "train_pdos": [
+      "AOP10",
+      "AOP11",
+      "AOP12",
+      "AOP14",
+      "AOP15",
+      "AOP17",
+      "AOP18",
+      "AOP19",
+      "AOP2",
+      "AOP20",
+      "AOP21",
+      "AOP22",
+      "AOP23",
+      "AOP24",
+      "AOP25",
+      "AOP27",
+      "AOP28",
+      "AOP29",
+      "AOP3",
+      "AOP30",
+      "AOP31",
+      "AOP33",
+      "AOP34",
+      "AOP35",
+      "AOP36",
+      "AOP37",
+      "AOP38",
+      "AOP39",
+      "AOP4",
+      "AOP40",
+      "AOP42",
+      "AOP44",
+      "AOP5",
+      "AOP6",
+      "AOP8",
+      "AOP9"
+    ]
+  },
+  "training": {
+    "bags": "/home/emil/rindscope/data/bags/bags2048.parquet",
+    "bags_per_step": 2,
+    "chunk": 32,
+    "device": "cuda",
+    "epochs": 8,
+    "eval_bag": 512,
+    "head_learning_rate": 0.001,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.007833954615471
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.951667764247992
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.90497214671893
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.8482716633723333
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.671448984207251
+      },
+      {
+        "epoch": 6,
+        "train_loss": 1.6116506166947193
+      },
+      {
+        "epoch": 7,
+        "train_loss": 1.5362128630662575
+      },
+      {
+        "epoch": 8,
+        "train_loss": 1.5807292553094716
+      }
+    ],
+    "labels": "/home/emil/rindscope/data/raw/labels.tsv",
+    "learning_rate": 0.0002,
+    "lora_rank": 8,
+    "max_length": 128,
+    "out": "/home/emil/rindscope/docs/lora_results.json",
+    "profiles": "/home/emil/rindscope/data/profiles/profiles_k21_b20.parquet",
+    "seed": 20261224,
+    "train_bag": 192
+  },
+  "verdict": {
+    "lora_beats_kmer_on_this_split": false,
+    "note": "One small test set. Treat as indicative, not as a 44-fold result."
+  }
+}

@@ -1,33 +1,162 @@
-// Command rindapi serves cheese-microbiome predictions over HTTP (and gRPC, milestone 7).
+// Command rindapi serves cheese-microbiome predictions over HTTP.
+//
+// It loads the ONNX graph exported by `py/scripts/export_onnx.py` and the sidecar that describes
+// it, then answers POST /predict with a class and calibrated-as-far-as-they-go probabilities.
+//
+// The service refuses to start without a model. A prediction API that silently returns zeros when
+// its model is missing is worse than one that will not boot.
 package main
 
 import (
-	"encoding/json"
+	"context"
+	"errors"
+	"flag"
 	"log/slog"
 	"net/http"
 	"os"
+	"os/signal"
+	"path/filepath"
+	"syscall"
+	"time"
 
-	"github.com/EmilStasevski/rindscope/go/rindapi/internal/health"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+
+	"github.com/EmilStasevski/rindscope/go/rindapi/internal/api"
+	"github.com/EmilStasevski/rindscope/go/rindapi/internal/infer"
+	"github.com/EmilStasevski/rindscope/go/rindapi/internal/model"
 )
 
 const version = "0.1.0"
 
 func main() {
-	log := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	var (
+		addr        = flag.String("addr", envOr("RINDAPI_ADDR", ":8080"), "listen address")
+		metricsAddr = flag.String("metrics-addr", envOr("RINDAPI_METRICS_ADDR", ":9090"), "metrics listen address")
+		sidecar     = flag.String("model", envOr("RINDAPI_MODEL", "models/kmer_classifier.json"), "path to the model sidecar JSON")
+		ortLib      = flag.String("onnxruntime", envOr("RINDAPI_ONNXRUNTIME", ""), "path to libonnxruntime.so")
+		maxBatch    = flag.Int("max-batch", 16, "profiles per inference batch")
+		maxWait     = flag.Duration("max-wait", time.Millisecond, "how long a batch waits to fill")
+	)
+	flag.Parse()
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(health.New(version, ""))
-	})
+	log := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))
 
-	addr := os.Getenv("RINDAPI_ADDR")
-	if addr == "" {
-		addr = ":8080"
-	}
-	log.Info("rindapi listening", "addr", addr, "version", version)
-	if err := http.ListenAndServe(addr, mux); err != nil {
-		log.Error("server stopped", "err", err)
+	spec, err := model.Load(*sidecar)
+	if err != nil {
+		log.Error("cannot load model", "path", *sidecar, "err", err)
 		os.Exit(1)
 	}
+	log.Info("model loaded",
+		"model", spec.Model,
+		"classes", len(spec.Classes),
+		"features", spec.NFeatures,
+		"k", spec.Kmer.K,
+		"bits", spec.Kmer.Bits,
+		"balanced_accuracy", spec.LeaveOnePDOOut.BalancedAccuracy,
+	)
+
+	engine, err := infer.New(infer.Config{
+		SharedLibraryPath: resolveRuntime(*ortLib),
+		ModelPath:         spec.ONNXPath(),
+		InputName:         spec.InputName,
+		OutputNames:       spec.OutputNames,
+		NFeatures:         spec.NFeatures,
+		NClasses:          len(spec.Classes),
+		MaxBatch:          *maxBatch,
+		MaxWait:           *maxWait,
+	})
+	if err != nil {
+		log.Error("cannot start inference engine", "err", err)
+		os.Exit(1)
+	}
+	defer func() {
+		if err := engine.Close(); err != nil {
+			log.Error("engine shutdown", "err", err)
+		}
+	}()
+
+	registry := prometheus.NewRegistry()
+	registry.MustRegister(prometheus.NewGoCollector(), prometheus.NewProcessCollector(prometheus.ProcessCollectorOpts{}))
+
+	server := &api.Server{
+		Spec:    spec,
+		Engine:  engine,
+		Log:     log,
+		Metrics: api.NewMetrics(registry),
+		Version: version,
+		Ready:   func() bool { return true },
+	}
+
+	httpServer := &http.Server{
+		Addr:              *addr,
+		Handler:           server.Routes(),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       30 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       60 * time.Second,
+	}
+	metricsServer := &http.Server{
+		Addr:              *metricsAddr,
+		Handler:           promhttp.HandlerFor(registry, promhttp.HandlerOpts{Registry: registry}),
+		ReadHeaderTimeout: 5 * time.Second,
+	}
+
+	go func() {
+		log.Info("metrics listening", "addr", *metricsAddr)
+		if err := metricsServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Error("metrics server stopped", "err", err)
+		}
+	}()
+
+	go func() {
+		log.Info("rindapi listening", "addr", *addr, "version", version, "provider", engine.Provider())
+		if err := httpServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			log.Error("server stopped", "err", err)
+			os.Exit(1)
+		}
+	}()
+
+	// Graceful shutdown: in-flight predictions finish, new ones are refused.
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	<-stop
+	log.Info("shutting down")
+
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	if err := httpServer.Shutdown(ctx); err != nil {
+		log.Error("http shutdown", "err", err)
+	}
+	if err := metricsServer.Shutdown(ctx); err != nil {
+		log.Error("metrics shutdown", "err", err)
+	}
+	log.Info("stopped")
+}
+
+func envOr(key, fallback string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return fallback
+}
+
+// resolveRuntime finds libonnxruntime.so, preferring an explicit path, then the vendored copy.
+func resolveRuntime(explicit string) string {
+	if explicit != "" {
+		return explicit
+	}
+	candidates := []string{
+		"third_party/onnxruntime/onnxruntime-linux-x64-1.32.0/lib/libonnxruntime.so",
+		"../../third_party/onnxruntime/onnxruntime-linux-x64-1.32.0/lib/libonnxruntime.so",
+		"/usr/local/lib/libonnxruntime.so",
+	}
+	for _, candidate := range candidates {
+		if absolute, err := filepath.Abs(candidate); err == nil {
+			if _, err := os.Stat(absolute); err == nil {
+				return absolute
+			}
+		}
+	}
+	return ""
 }

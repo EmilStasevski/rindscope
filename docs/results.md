@@ -210,3 +210,71 @@ its bundled Triton flash-attention calls `tl.dot(trans_b=...)`, removed in Trito
 loader clears that global and takes the supported path; and that path builds its ALiBi bias in
 float32, which is why the encoder runs in fp32 rather than bf16. None of this changes the
 mathematics, and all of it is a reminder that a 2023 checkpoint is not a 2026 dependency.
+
+## Milestone 5b (LoRA fine-tuning): the negative result holds
+
+Protocol here is a **single stratified group split** (78 train bags / 36 PDOs, 20 test bags / 8
+PDOs), not the 44-fold protocol, because one fold of end-to-end fine-tuning takes ~14 minutes. The
+k-mer baseline is scored on that same split so the comparison is still like for like.
+
+| Model | Balanced acc | Macro F1 |
+| --- | ---: | ---: |
+| `kmer_logreg_same_split` | **0.516** | **0.433** |
+| `lora_attention_mil` | 0.333 | 0.132 |
+
+LoRA rank 8 on `Wqkv` and `dense`: **0.79M trainable of 117.9M (0.67%)**, 8 epochs, bags of 192
+reads resampled per epoch, gradient checkpointing per 32-read chunk, **peak VRAM 2.54 GiB**,
+14.6 minutes. Training loss fell from 2.01 to 1.54, so it was learning something.
+
+What it learned was to predict two classes. Per-class recall on the held-out PDOs: PLCF 1.00,
+PPNC 1.00, and **0.00 for the other five**. Macro F1 0.132 is that collapse. With 78 training bags
+across 7 classes, fine-tuning a 117M-parameter encoder has far more capacity than signal.
+
+So the milestone-5 verdict stands: on this dataset, at this sample size, **k-mer counting beats a
+pretrained genomic language model whether the encoder is frozen or fine-tuned.** The honest reading
+is not that genomic LMs do not work, it is that 98 samples over 44 cheeses cannot train one, while
+they are enough for a linear model over k-mer abundances.
+
+## Milestone 7 (Go inference service)
+
+The served model is deliberately not the research model. 703 203 features would make a 2.8 MB
+request body, so the export keeps the 8 192 most informative bins, selected **inside each CV fold**
+so the selection cannot see the test samples.
+
+| Model | Features | Balanced acc | Macro F1 |
+| --- | ---: | ---: | ---: |
+| Research model (milestone 4) | 703 203 | 0.582 | 0.589 |
+| **Served model** | **8 192** | **0.633** | **0.638** |
+
+The reduced model is **more accurate than the full one**. With 98 samples, dropping 99% of the
+features acts as regularisation. Smaller and better is not the usual trade, and it is the reason
+the reduction was measured rather than assumed.
+
+ONNX export verified against sklearn before shipping: max probability difference **2.4e-07**,
+argmax agreement **100%**. The graph is 281 KB.
+
+### Latency, measured against the running service
+
+Real request: a 36.1 KB body carrying 3 005 of the model's 8 192 bins for `ERR12063610`, a real
+PPC sample.
+
+| max-wait | 1 client p50 | 1 client p95 | 16 clients p50 | 16 clients p95 | Throughput |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5 ms | 9.05 ms | 10.50 ms | 5.87 ms | 26.63 ms | 1 712 req/s |
+| **1 ms** | **4.94 ms** | **6.14 ms** | 5.63 ms | 26.76 ms | 1 659 req/s |
+
+1 ms is now the default: a lone request no longer pays a full batching wait, and throughput under
+load is within 3%.
+
+### Finding: the session, not the graph, was the latency
+
+The first implementation created an ONNX session per batch. That measured **p50 15.89 ms** for a
+seven-class logistic regression, which is absurd for the arithmetic involved: almost all of it was
+session construction. One `DynamicAdvancedSession`, created at startup and reused, took p50 to
+9.26 ms at the same 5 ms batching wait, and to 4.94 ms once the wait was corrected. Only the
+batching goroutine touches the session, so the queue is the synchronisation and no mutex is needed.
+
+The service also refuses to start without a model, validates that a request's `k` and bit width
+match what the model was trained with, reports how many of its bins a request actually covered
+(`rindapi_matched_bin_fraction`, a drift signal), and attaches its **measured** accuracy to every
+prediction as a calibration warning built from the sidecar rather than hardcoded.

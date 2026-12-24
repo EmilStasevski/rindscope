@@ -44,3 +44,6 @@ go/**/bin/
 .DS_Store
 .idea/
 .vscode/
+
+# vendored native runtimes, fetched by scripts/fetch_onnxruntime.sh
+third_party/
