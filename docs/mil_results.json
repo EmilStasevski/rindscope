@@ -1,0 +1,484 @@
+{
+  "attention_concentration": {
+    "mean_effective_reads": 377.69518436882015,
+    "mean_max_weight": 0.061268174008713386,
+    "mean_top10_share": 0.249846933820589,
+    "uniform_weight": 0.00048828125
+  },
+  "cv": "leave-one-PDO-out, out-of-fold predictions (identical to the k-mer baseline)",
+  "dataset": {
+    "bags": 98,
+    "classes": [
+      "PLCF",
+      "PLCL",
+      "PMCF",
+      "PMCL",
+      "PPC",
+      "PPNC",
+      "PPS"
+    ],
+    "embedding_dim": 768,
+    "groups": 44,
+    "reads_per_bag": 2048
+  },
+  "encoder": {
+    "batch_size": 128,
+    "device": "cuda",
+    "dtype": "torch.float32",
+    "hidden_size": 768,
+    "max_length": 128,
+    "model": "zhihan1996/DNABERT-S",
+    "parameters": 117068544,
+    "peak_vram_gib": 1.08,
+    "reads": 200704,
+    "reads_per_second": 554.4,
+    "revision": "00e47f96cdea35e4b6f5df89e5419cbe47d490c6",
+    "runs": 98,
+    "seconds": 362.0
+  },
+  "models": [
+    {
+      "accuracy": 0.3979591836734694,
+      "balanced_accuracy": 0.3979591836734694,
+      "confusion_matrix": [
+        [
+          4,
+          2,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          6,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          7,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          4,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          2,
+          8,
+          0
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          4,
+          2,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "PLCF",
+        "PLCL",
+        "PMCF",
+        "PMCL",
+        "PPC",
+        "PPNC",
+        "PPS"
+      ],
+      "expected_calibration_error": 0.1600736308715946,
+      "log_loss": 1.7171537273510058,
+      "macro_f1": 0.33833039547325267,
+      "mean_confidence": 0.23788555280187482,
+      "model": "lm_logreg_mean",
+      "per_class": {
+        "PLCF": {
+          "f1-score": 0.24242424242424243,
+          "precision": 0.21052631578947367,
+          "recall": 0.2857142857142857,
+          "support": 14.0
+        },
+        "PLCL": {
+          "f1-score": 0.46153846153846156,
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "support": 14.0
+        },
+        "PMCF": {
+          "f1-score": 0.6666666666666666,
+          "precision": 0.5789473684210527,
+          "recall": 0.7857142857142857,
+          "support": 14.0
+        },
+        "PMCL": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14.0
+        },
+        "PPC": {
+          "f1-score": 0.5405405405405406,
+          "precision": 0.43478260869565216,
+          "recall": 0.7142857142857143,
+          "support": 14.0
+        },
+        "PPNC": {
+          "f1-score": 0.45714285714285713,
+          "precision": 0.38095238095238093,
+          "recall": 0.5714285714285714,
+          "support": 14.0
+        },
+        "PPS": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14.0
+        },
+        "accuracy": 0.3979591836734694,
+        "macro avg": {
+          "f1-score": 0.33833039547325267,
+          "precision": 0.30074409626550846,
+          "recall": 0.3979591836734694,
+          "support": 98.0
+        },
+        "weighted avg": {
+          "f1-score": 0.3383303954732526,
+          "precision": 0.30074409626550846,
+          "recall": 0.3979591836734694,
+          "support": 98.0
+        }
+      },
+      "seconds": 0.7
+    },
+    {
+      "accuracy": 0.41836734693877553,
+      "balanced_accuracy": 0.41836734693877553,
+      "confusion_matrix": [
+        [
+          6,
+          2,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          6,
+          0,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          3,
+          7,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          2,
+          7,
+          2
+        ],
+        [
+          3,
+          2,
+          0,
+          2,
+          4,
+          2,
+          1
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "PLCF",
+        "PLCL",
+        "PMCF",
+        "PMCL",
+        "PPC",
+        "PPNC",
+        "PPS"
+      ],
+      "epochs_per_fold": 40,
+      "expected_calibration_error": 0.11421810257799772,
+      "log_loss": 1.679882595984272,
+      "macro_f1": 0.3823054238614011,
+      "mean_confidence": 0.46296484631543255,
+      "model": "lm_meanpool",
+      "peak_vram_gib": 0.784,
+      "per_class": {
+        "PLCF": {
+          "f1-score": 0.3870967741935484,
+          "precision": 0.35294117647058826,
+          "recall": 0.42857142857142855,
+          "support": 14.0
+        },
+        "PLCL": {
+          "f1-score": 0.46153846153846156,
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "support": 14.0
+        },
+        "PMCF": {
+          "f1-score": 0.7096774193548387,
+          "precision": 0.6470588235294118,
+          "recall": 0.7857142857142857,
+          "support": 14.0
+        },
+        "PMCL": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14.0
+        },
+        "PPC": {
+          "f1-score": 0.6060606060606061,
+          "precision": 0.5263157894736842,
+          "recall": 0.7142857142857143,
+          "support": 14.0
+        },
+        "PPNC": {
+          "f1-score": 0.4117647058823529,
+          "precision": 0.35,
+          "recall": 0.5,
+          "support": 14.0
+        },
+        "PPS": {
+          "f1-score": 0.1,
+          "precision": 0.16666666666666666,
+          "recall": 0.07142857142857142,
+          "support": 14.0
+        },
+        "accuracy": 0.41836734693877553,
+        "macro avg": {
+          "f1-score": 0.3823054238614011,
+          "precision": 0.3632832080200501,
+          "recall": 0.41836734693877553,
+          "support": 98.0
+        },
+        "weighted avg": {
+          "f1-score": 0.3823054238614011,
+          "precision": 0.36328320802005015,
+          "recall": 0.41836734693877553,
+          "support": 98.0
+        }
+      },
+      "seconds": 50.9
+    },
+    {
+      "accuracy": 0.3469387755102041,
+      "balanced_accuracy": 0.3469387755102041,
+      "confusion_matrix": [
+        [
+          6,
+          4,
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          7,
+          4,
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          10,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          6,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          2,
+          8,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          3,
+          3,
+          3,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "PLCF",
+        "PLCL",
+        "PMCF",
+        "PMCL",
+        "PPC",
+        "PPNC",
+        "PPS"
+      ],
+      "epochs_per_fold": 40,
+      "expected_calibration_error": 0.22689694713573064,
+      "log_loss": 1.9943636967795164,
+      "macro_f1": 0.3307010449867593,
+      "mean_confidence": 0.5738357226459347,
+      "model": "lm_attention_mil",
+      "peak_vram_gib": 0.824,
+      "per_class": {
+        "PLCF": {
+          "f1-score": 0.36363636363636365,
+          "precision": 0.3157894736842105,
+          "recall": 0.42857142857142855,
+          "support": 14.0
+        },
+        "PLCL": {
+          "f1-score": 0.3076923076923077,
+          "precision": 0.3333333333333333,
+          "recall": 0.2857142857142857,
+          "support": 14.0
+        },
+        "PMCF": {
+          "f1-score": 0.7142857142857143,
+          "precision": 0.7142857142857143,
+          "recall": 0.7142857142857143,
+          "support": 14.0
+        },
+        "PMCL": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14.0
+        },
+        "PPC": {
+          "f1-score": 0.4444444444444444,
+          "precision": 0.46153846153846156,
+          "recall": 0.42857142857142855,
+          "support": 14.0
+        },
+        "PPNC": {
+          "f1-score": 0.48484848484848486,
+          "precision": 0.42105263157894735,
+          "recall": 0.5714285714285714,
+          "support": 14.0
+        },
+        "PPS": {
+          "f1-score": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 14.0
+        },
+        "accuracy": 0.3469387755102041,
+        "macro avg": {
+          "f1-score": 0.3307010449867593,
+          "precision": 0.320857087774381,
+          "recall": 0.3469387755102041,
+          "support": 98.0
+        },
+        "weighted avg": {
+          "f1-score": 0.3307010449867593,
+          "precision": 0.32085708777438104,
+          "recall": 0.3469387755102041,
+          "support": 98.0
+        }
+      },
+      "seconds": 107.2
+    }
+  ],
+  "summary": {
+    "attention_beats_meanpool": false,
+    "best_balanced_accuracy": 0.41836734693877553,
+    "best_model": "lm_meanpool",
+    "head_beats_plain_logreg": true
+  },
+  "training": {
+    "attention_entropy_weight": 0.01,
+    "batch_size": 8,
+    "dropout": 0.3,
+    "epochs_per_fold": 40,
+    "hidden_dim": 128,
+    "learning_rate": 0.001,
+    "seed": 20261224,
+    "weight_decay": 0.01
+  }
+}

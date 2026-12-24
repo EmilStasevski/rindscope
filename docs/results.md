@@ -116,3 +116,97 @@ the default; Q30 buys little more and discards twice as much real sequence.
 
 Caveat worth keeping: quality masking also discards real rare variants, and a hashed sketch still
 collides. The 13.8% load factor means collisions are now rare, not absent.
+
+## Milestone 4 (classical baseline)
+
+Protocol: **leave-one-PDO-out** over 44 PDO groups, out-of-fold predictions for all 98 samples.
+Features: k=21 profiles, bins seen in >= 5 samples kept (703 203 of 1 048 576), relative abundance
+then `log1p`. Ripening time is **excluded from the features**; it is a target.
+
+| Model | Balanced acc | Macro F1 | Log loss | ECE | Mean confidence |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `dummy_most_frequent` (control) | 0.000 | 0.000 | - | - | - |
+| `depth_only_logreg` (control) | 0.194 | 0.114 | - | - | - |
+| **`kmer_logreg_svd96`** | **0.582** | **0.589** | 1.479 | 0.275 | 0.857 |
+| `kmer_svd64_hgb` | 0.531 | 0.533 | 2.176 | 0.349 | 0.866 |
+
+Chance is 1/7 = 0.143. The dummy scores **0.000**, not 0.143, because leave-one-PDO-out removes a
+class's held-out cheese from training, so the most frequent remaining class is never the right
+answer. Depth alone reaches 0.194, slightly above chance: a small real confound, reported rather
+than hidden.
+
+Per-class, for the best model:
+
+| Family | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| **PPC (Swiss-type)** | **0.83** | **0.71** | **0.77** |
+| PPS (blue) | 0.82 | 0.64 | 0.72 |
+| PMCF | 0.89 | 0.57 | 0.70 |
+| PLCF | 0.50 | 0.79 | 0.61 |
+| PPNC | 0.47 | 0.57 | 0.52 |
+| PLCL | 0.55 | 0.43 | 0.48 |
+| PMCL | 0.31 | 0.36 | 0.33 |
+
+The cooked-pressed class this project is about is the **best-recognised** one, which is the
+expected result: a long-ripened cooked cheese has a distinctive propionibacteria-led community.
+PMCL and PLCL are the worst, and those are exactly the families with 5 and 2 PDO groups.
+
+Ripening time, as a regression on the same features and the same folds: **MAE 34.3 days** against
+42.2 days for a predict-the-median baseline, Spearman 0.607 (n=96). Real but modest signal.
+
+**Calibration is poor.** The best model is 85.7% confident on average while being 58% accurate:
+ECE 0.275. Any deployment of this would need the probabilities recalibrated; an operator reading
+"92% Comte" would be misled. This is the single largest gap between the numbers and something
+usable.
+
+## Milestone 5 (genomic language model + MIL): a negative result
+
+Encoder: **DNABERT-S** (`zhihan1996/DNABERT-S`, Apache-2.0, pinned to commit `00e47f96cdea`),
+117.1M parameters, frozen, mean-pooled token states, fp32, 554 reads/s, **1.08 GiB peak VRAM**.
+Same samples, same PDO grouping, same leave-one-PDO-out protocol and metrics as milestone 4.
+
+| Model | Bag size | Balanced acc | Macro F1 | Log loss | ECE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `lm_logreg_mean` (control) | 512 | 0.357 | 0.317 | 1.73 | 0.121 |
+| `lm_meanpool` | 512 | 0.378 | 0.363 | 1.86 | 0.187 |
+| `lm_attention_mil` | 512 | 0.286 | 0.286 | 4.30 | 0.500 |
+| `lm_logreg_mean` (control) | 2048 | 0.357 | 0.317 | 1.73 | 0.121 |
+| **`lm_meanpool`** | 2048 | **0.418** | 0.382 | 1.86 | 0.187 |
+| `lm_attention_mil` | 2048 | 0.347 | 0.331 | 1.99 | 0.227 |
+| **`kmer_logreg_svd96`** (milestone 4) | all reads | **0.582** | **0.589** | 1.479 | 0.275 |
+
+**The frozen genomic LM loses to k-mer counting, and attention pooling loses to a plain mean.**
+That is the result; the architecture does not get credit for being more interesting.
+
+Two things did improve, and both are informative:
+
+- Quadrupling the bag from 512 to 2048 reads raised mean pooling from 0.378 to 0.418. The bag is
+  still only **0.7% of a run's reads**, while the k-mer profile uses all 280 000 of them. Part of
+  the gap is simply that MIL sees a sample of the community and the baseline sees the community.
+- The attention collapsed: with 512 reads it put 0.55 of its weight on a single read and 88% on
+  ten, an effective 24 reads of 512, and its ECE was 0.500. An attention-entropy bonus plus the
+  larger bag spread it over an effective 378 of 2048 reads and cut ECE to 0.227. With 97 training
+  bags, a learned pooling has enough freedom to memorise a few reads per class, and it does.
+
+Not yet tested, and the honest caveat on this section: **LoRA fine-tuning**. Everything above uses
+a frozen encoder. Fine-tuning may close the gap; until it is run, the claim is only that a frozen
+DNABERT-S embedding plus a learned head does not beat k-mers here.
+
+### Finding: research checkpoints and current runtimes
+
+Neither candidate checkpoint loads on the project's main environment (torch 2.16, transformers 5):
+
+- **DNABERT-S** raises `Tensor on device meta is not on the expected device cpu` because its hub
+  code predates meta-device initialisation, and `low_cpu_mem_usage=False` does not help.
+- **HyenaDNA** calls `torch.jit.script`, removed in torch 2.16.
+
+Both need `trust_remote_code=True`, so this is hub code running locally; every revision is pinned
+to a commit SHA in `docs/MODELS.md` rather than tracked from `main`.
+
+The fix was a second pinned environment, `py/.venv-lm` (torch 2.14.1+cu130, transformers 4.57.6),
+leaving the rest of the project on current versions. Inside it, DNABERT-S still fails on the GPU:
+its bundled Triton flash-attention calls `tl.dot(trans_b=...)`, removed in Triton 3. Its own
+`bert_layers.py` falls back to a PyTorch attention whenever the Triton function is absent, so the
+loader clears that global and takes the supported path; and that path builds its ALiBi bias in
+float32, which is why the encoder runs in fp32 rather than bf16. None of this changes the
+mathematics, and all of it is a reminder that a 2023 checkpoint is not a 2026 dependency.
