@@ -278,3 +278,15 @@ The service also refuses to start without a model, validates that a request's `k
 match what the model was trained with, reports how many of its bins a request actually covered
 (`rindapi_matched_bin_fraction`, a drift signal), and attaches its **measured** accuracy to every
 prediction as a calibration warning built from the sidecar rather than hardcoded.
+
+## Milestone 6 (GPU k-mer path): not built, and why
+
+| Measurement | Value |
+| --- | ---: |
+| Decompression alone, 16-way (`zcat > /dev/null`) | **5.32 s** |
+| Full pipeline (decompress + parse + mask + hash + merge + write) | **7.30 s** |
+| Share of wall clock that is gzip | **73%** |
+
+An infinitely fast GPU k-mer kernel could remove at most 27% of wall time. The decision and its
+consequences are in [`docs/adr/0001-no-gpu-kmer-path.md`](adr/0001-no-gpu-kmer-path.md). The `gpu`
+feature flag stays declared and unimplemented so the reasoning is discoverable from the code.
