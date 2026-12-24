@@ -290,3 +290,40 @@ prediction as a calibration warning built from the sidecar rather than hardcoded
 An infinitely fast GPU k-mer kernel could remove at most 27% of wall time. The decision and its
 consequences are in [`docs/adr/0001-no-gpu-kmer-path.md`](adr/0001-no-gpu-kmer-path.md). The `gpu`
 feature flag stays declared and unimplemented so the reasoning is discoverable from the code.
+
+## Criterion benchmarks (microbenchmarks)
+
+Run for the first time at the end of the project; the benches had been written in milestone 3 but
+never executed. Synthetic 251 bp reads from a deterministic xorshift generator.
+
+| Benchmark | Time |
+| --- | ---: |
+| `canonical_kmers/15` (one 251 bp read) | 136-143 ns |
+| `canonical_kmers/21` | 173-224 ns |
+| `canonical_kmers/31` | 137-138 ns |
+| `sketch_2000_reads/18` | 1.69 ms |
+| `sketch_2000_reads/20` | 2.17 ms |
+| `sketch_2000_reads/22` | 4.77 ms |
+| `merge/20` (two 2^20 sketches) | 282 µs |
+| `merge/22` | 1.37 ms |
+
+Two things these confirm. **k does not drive the cost**: k=31 is no slower than k=15, because the
+rolling encoder does constant work per base regardless of window length. **Sketch width does**:
+2^22 costs 2.2x of 2^20 per batch and 4.9x per merge, which is cache behaviour, not arithmetic.
+That is the measurement behind the merge-strategy fix in milestone 3: at one merge per record
+rather than one per thread, the `merge/20` cost of 282 µs was being paid millions of times.
+
+## Dashboard export: a reproduction that disagreed
+
+The dashboard shows out-of-fold predictions per sample, which meant re-running the milestone-4
+cross-validation inside the export script. The first version scored **0.531** while presenting
+itself as the same `kmer_logreg_svd96` model recorded at **0.582**.
+
+The cause was two silent deviations: the export had added a `StandardScaler` the baseline does not
+use, and had dropped `class_weight="balanced"`, which matters a great deal when a held-out PDO's
+family can be absent from the training fold. With the pipeline made identical, the export
+reproduces **0.582 exactly** (57 of 98).
+
+Worth recording because the failure mode is quiet. Both numbers look plausible, nothing errors, and
+a dashboard showing 53% beside a document claiming 58% is the kind of discrepancy that erodes trust
+in every other number on the page. The fold loop is now cached, so the check is cheap to repeat.
