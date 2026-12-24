@@ -47,3 +47,9 @@ go/**/bin/
 
 # vendored native runtimes, fetched by scripts/fetch_onnxruntime.sh
 third_party/
+
+# terraform working directories and state (state can contain object metadata)
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl

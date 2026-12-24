@@ -1,2 +1,0 @@
--- Snowflake DDL, views and tests (milestone 8).
--- Nothing is created against a real account before the cost footprint is agreed.
