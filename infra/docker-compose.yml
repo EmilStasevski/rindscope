@@ -1,0 +1,94 @@
+# Local stack: the inference service, the dashboard and MLflow.
+#
+#   docker compose -f infra/docker-compose.yml up --build
+#
+# Build context is the repository root, because the images need models/ and api/ as well as their
+# own source tree. Run from the repository root or pass -f as above.
+#
+# GPU: use the gpu profile, which needs the NVIDIA container toolkit on the host.
+#   docker compose -f infra/docker-compose.yml --profile gpu up --build
+
+name: rindscope
+
+services:
+  rindapi:
+    build:
+      context: ..
+      dockerfile: infra/docker/rindapi.Dockerfile
+    ports:
+      - "8080:8080"   # API
+      - "9090:9090"   # Prometheus metrics
+    environment:
+      # The dashboard runs in a browser on the host, so the origin it sends is a host origin.
+      RINDAPI_ALLOWED_ORIGINS: "http://localhost:8081,http://127.0.0.1:8081,http://localhost:5173"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/rindapi", "-healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  rindapi-gpu:
+    profiles: ["gpu"]
+    build:
+      context: ..
+      dockerfile: infra/docker/rindapi-gpu.Dockerfile
+    ports:
+      - "8090:8080"
+      - "9091:9090"
+    environment:
+      RINDAPI_ALLOWED_ORIGINS: "http://localhost:8081,http://127.0.0.1:8081"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        # Baked at build time: Vite inlines it, and the browser must be able to resolve it.
+        VITE_API_BASE: "http://localhost:8080"
+    ports:
+      - "8081:8081"
+    depends_on:
+      rindapi:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.6.0
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    restart: unless-stopped
+
+  prometheus:
+    profiles: ["observability"]
+    image: prom/prometheus:v3.7.3
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+    ports:
+      - "9099:9090"
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - rindapi
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:

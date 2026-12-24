@@ -69,3 +69,90 @@ jobs:
       - run: npx tsc --noEmit -p tsconfig.app.json
       - run: npm test
       - run: npm run build
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.14.5"
+      - name: Format
+        run: terraform -chdir=infra/terraform fmt -check -diff
+      - name: Validate
+        # No credentials and no backend: this checks the configuration, not the account.
+        run: |
+          terraform -chdir=infra/terraform init -backend=false
+          terraform -chdir=infra/terraform validate
+
+  images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+
+      # Build on every run so a broken Dockerfile fails the PR, but only publish from main.
+      - name: Build the service image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/rindapi.Dockerfile
+          push: false
+          load: true
+          tags: rindscope-rindapi:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build the dashboard image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/web.Dockerfile
+          push: false
+          load: true
+          tags: rindscope-web:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Smoke test: the service must start, load the model and answer its own readiness probe.
+      - name: Smoke test the service image
+        run: |
+          docker run -d --name rindapi -p 8080:8080 rindscope-rindapi:ci
+          for i in $(seq 1 30); do
+            if curl -fsS localhost:8080/readyz > /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS localhost:8080/healthz | tee /dev/stderr | grep -q '"status":"ok"'
+          curl -fsS localhost:8080/model  | grep -q 'calibration_warning'
+          docker rm -f rindapi
+
+      - name: Generate an SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          image: rindscope-rindapi:ci
+          format: spdx-json
+          output-file: sbom-rindapi.spdx.json
+
+      - name: Upload the SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom-rindapi.spdx.json
+
+  openapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # The committed client must match the spec: a drifting generated file is a silent API lie.
+      - name: Check the generated client is current
+        working-directory: web
+        run: |
+          npx -y openapi-typescript@7.13.0 ../api/openapi.yaml -o /tmp/schema.ts
+          diff -u src/api/schema.ts /tmp/schema.ts

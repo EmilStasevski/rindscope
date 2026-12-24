@@ -11,6 +11,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"os"
@@ -37,12 +38,20 @@ func main() {
 		sidecar     = flag.String("model", envOr("RINDAPI_MODEL", "models/kmer_classifier.json"), "path to the model sidecar JSON")
 		ortLib      = flag.String("onnxruntime", envOr("RINDAPI_ONNXRUNTIME", ""), "path to libonnxruntime.so")
 		maxBatch    = flag.Int("max-batch", 16, "profiles per inference batch")
-		maxWait     = flag.Duration("max-wait", time.Millisecond, "how long a batch waits to fill")
-		origins     = flag.String("allowed-origins", envOr("RINDAPI_ALLOWED_ORIGINS",
+		healthcheck = flag.Bool("healthcheck", false,
+			"probe the local service's /readyz and exit 0 or 1; for a container HEALTHCHECK")
+		maxWait = flag.Duration("max-wait", time.Millisecond, "how long a batch waits to fill")
+		origins = flag.String("allowed-origins", envOr("RINDAPI_ALLOWED_ORIGINS",
 			"http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"),
 			"comma-separated browser origins allowed to call this service")
 	)
 	flag.Parse()
+
+	// Probe mode: the container healthcheck runs this same binary, so the slim image needs no curl
+	// and the probe cannot drift from the service it probes.
+	if *healthcheck {
+		os.Exit(probe(*addr))
+	}
 
 	log := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))
 
@@ -137,6 +146,26 @@ func main() {
 		log.Error("metrics shutdown", "err", err)
 	}
 	log.Info("stopped")
+}
+
+// probe asks the local service whether it is ready. Returns a process exit code.
+func probe(addr string) int {
+	host := addr
+	if strings.HasPrefix(host, ":") {
+		host = "127.0.0.1" + host
+	}
+	client := &http.Client{Timeout: 3 * time.Second}
+	response, err := client.Get("http://" + host + "/readyz")
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "healthcheck: %v\n", err)
+		return 1
+	}
+	defer func() { _ = response.Body.Close() }()
+	if response.StatusCode != http.StatusOK {
+		fmt.Fprintf(os.Stderr, "healthcheck: status %d\n", response.StatusCode)
+		return 1
+	}
+	return 0
 }
 
 func envOr(key, fallback string) string {

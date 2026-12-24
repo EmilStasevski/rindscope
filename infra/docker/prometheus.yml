@@ -1,0 +1,12 @@
+# Scrapes the inference service. The series worth watching are rindapi_request_duration_seconds
+# and rindapi_matched_bin_fraction: the second is the drift signal, since a falling bin overlap
+# means incoming profiles no longer resemble what the model was trained on, and that failure is
+# invisible in accuracy because the truth is unknown at serving time.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: rindapi
+    static_configs:
+      - targets: ["rindapi:9090"]
