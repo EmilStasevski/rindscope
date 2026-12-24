@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -229,5 +230,55 @@ func TestMetricsRecordBinOverlap(t *testing.T) {
 	}
 	if !found {
 		t.Fatal("rindapi_matched_bin_fraction not registered")
+	}
+}
+
+func TestCORSAllowsTheDashboardOrigin(t *testing.T) {
+	// Without these headers the browser reports only "Failed to fetch" and the dashboard looks
+	// like the service is down. This is a regression test for exactly that.
+	server := newServer(t, &fakeEngine{probabilities: []float32{0.2, 0.7, 0.1}})
+	server.AllowedOrigins = []string{"http://localhost:5173"}
+
+	request := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	request.Header.Set("Origin", "http://localhost:5173")
+	recorder := httptest.NewRecorder()
+	server.Routes().ServeHTTP(recorder, request)
+
+	if got := recorder.Header().Get("Access-Control-Allow-Origin"); got != "http://localhost:5173" {
+		t.Fatalf("allow-origin header is %q", got)
+	}
+	if recorder.Header().Get("Vary") != "Origin" {
+		t.Fatal("Vary: Origin is required when the header depends on the request origin")
+	}
+}
+
+func TestCORSRefusesAnUnknownOrigin(t *testing.T) {
+	server := newServer(t, &fakeEngine{})
+	server.AllowedOrigins = []string{"http://localhost:5173"}
+
+	request := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	request.Header.Set("Origin", "https://example.invalid")
+	recorder := httptest.NewRecorder()
+	server.Routes().ServeHTTP(recorder, request)
+
+	if recorder.Header().Get("Access-Control-Allow-Origin") != "" {
+		t.Fatal("an unlisted origin must not be allowed")
+	}
+}
+
+func TestPreflightIsAnswered(t *testing.T) {
+	server := newServer(t, &fakeEngine{})
+	server.AllowedOrigins = []string{"http://localhost:5173"}
+
+	request := httptest.NewRequest(http.MethodOptions, "/predict", nil)
+	request.Header.Set("Origin", "http://localhost:5173")
+	recorder := httptest.NewRecorder()
+	server.Routes().ServeHTTP(recorder, request)
+
+	if recorder.Code != http.StatusNoContent {
+		t.Fatalf("preflight returned %d", recorder.Code)
+	}
+	if !strings.Contains(recorder.Header().Get("Access-Control-Allow-Methods"), "POST") {
+		t.Fatal("preflight must allow POST")
 	}
 }

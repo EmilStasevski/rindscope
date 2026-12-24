@@ -60,6 +60,11 @@ func NewMetrics(registry prometheus.Registerer) *Metrics {
 
 // Server wires the model, the engine and the metrics into handlers.
 type Server struct {
+	// AllowedOrigins are the browser origins permitted to call this service. The dashboard is
+	// served from a different port than the API, so without this every fetch from it fails CORS
+	// and the browser reports only "Failed to fetch". Empty means same-origin only.
+	AllowedOrigins []string
+
 	Spec     *model.Spec
 	Engine   Predictor
 	Log      *slog.Logger
@@ -76,7 +81,38 @@ func (s *Server) Routes() http.Handler {
 	mux.Handle("GET /readyz", s.instrument("readyz", s.handleReady))
 	mux.Handle("GET /model", s.instrument("model", s.handleModel))
 	mux.Handle("POST /predict", s.instrument("predict", s.handlePredict))
-	return mux
+	// Preflight for the dashboard's cross-origin POST.
+	mux.Handle("OPTIONS /", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		s.applyCORS(w, r)
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	return s.cors(mux)
+}
+
+// cors answers preflights and tags responses for the allowed origins.
+func (s *Server) cors(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		s.applyCORS(w, r)
+		next.ServeHTTP(w, r)
+	})
+}
+
+func (s *Server) applyCORS(w http.ResponseWriter, r *http.Request) {
+	origin := r.Header.Get("Origin")
+	if origin == "" {
+		return
+	}
+	for _, allowed := range s.AllowedOrigins {
+		// "*" is accepted for local development only; the flag's default lists real origins.
+		if allowed == "*" || allowed == origin {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Vary", "Origin")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+			w.Header().Set("Access-Control-Max-Age", "600")
+			return
+		}
+	}
 }
 
 func (s *Server) instrument(route string, next http.HandlerFunc) http.Handler {
@@ -144,7 +180,7 @@ func (s *Server) handleModel(w http.ResponseWriter, _ *http.Request) {
 		"features":            s.Spec.NFeatures,
 		"kmer":                s.Spec.Kmer,
 		"leave_one_pdo_out":   s.Spec.LeaveOnePDOOut,
-		"calibration_warning": "Probabilities are overconfident; ECE 0.275 at 58% accuracy.",
+		"calibration_warning": s.Spec.CalibrationWarning(),
 	})
 }
 

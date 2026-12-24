@@ -1,0 +1,199 @@
+openapi: 3.1.0
+info:
+  title: rindapi
+  version: 0.1.0
+  summary: Cheese-family prediction from k-mer profiles of cheese microbiome reads.
+  description: |
+    Serves a logistic regression over hashed canonical k-mer abundances, exported to ONNX.
+
+    **Read the calibration warning.** The model's measured leave-one-PDO-out balanced accuracy is
+    63.3% over seven cheese families (chance is 14.3%), but its reported confidence is
+    systematically higher than that. Treat `confidence` as a ranking signal, not a probability.
+
+    Profiles must be produced by `rindkmer` with matching settings; the service rejects a profile
+    whose `k` or `bits` differ from what the model was trained with, rather than silently scoring
+    an incomparable feature space.
+  license:
+    name: See repository LICENSE
+servers:
+  - url: http://localhost:8080
+    description: Local service
+paths:
+  /healthz:
+    get:
+      summary: Liveness, with the loaded model and execution provider.
+      operationId: getHealth
+      responses:
+        "200":
+          description: The service is up.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /readyz:
+    get:
+      summary: Readiness.
+      operationId: getReady
+      responses:
+        "200":
+          description: Ready to serve.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, examples: ["ready"] }
+        "503":
+          description: Not ready.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, examples: ["not ready"] }
+  /model:
+    get:
+      summary: What is being served, including how accurate it measured.
+      operationId: getModel
+      responses:
+        "200":
+          description: Model description.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelInfo"
+  /predict:
+    post:
+      summary: Predict a cheese family from one k-mer profile.
+      operationId: predict
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Profile"
+      responses:
+        "200":
+          description: A prediction.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prediction"
+        "400":
+          description: The body could not be parsed, or carried unknown fields.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: |
+            The profile is well-formed but incompatible: wrong `k` or `bits`, mismatched array
+            lengths, a bin outside the feature space, or a missing `total_kmers`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Inference failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Profile:
+      type: object
+      description: A sparse k-mer profile, as `rindkmer sketch` produces.
+      required: [bins, counts, total_kmers]
+      properties:
+        run_accession:
+          type: string
+          description: Optional identifier, echoed back on the prediction.
+          examples: ["ERR12063610"]
+        k:
+          type: integer
+          description: K-mer length. Must match the model's.
+          examples: [21]
+        bits:
+          type: integer
+          description: Log2 of the hashed feature space. Must match the model's.
+          examples: [20]
+        bins:
+          type: array
+          description: Occupied bin indices, each below 2^bits.
+          items: { type: integer, minimum: 0 }
+        counts:
+          type: array
+          description: Count per bin, same length and order as `bins`.
+          items: { type: integer, minimum: 0 }
+        total_kmers:
+          type: integer
+          description: |
+            Total k-mers in the sample, including bins not sent. Required: the model normalises by
+            the sample's own total, so a profile filtered to the model's bins still needs the
+            untruncated denominator or every feature is inflated.
+          minimum: 1
+    Prediction:
+      type: object
+      required:
+        [run_accession, predicted_class, confidence, probabilities, matched_bins, model_bins]
+      properties:
+        run_accession: { type: string }
+        predicted_class:
+          type: string
+          description: The most probable cheese family.
+          examples: ["PPC"]
+        confidence:
+          type: number
+          description: The largest probability. Not calibrated; see `calibration_warning`.
+        probabilities:
+          type: object
+          description: Probability per family.
+          additionalProperties: { type: number }
+        matched_bins:
+          type: integer
+          description: How many of the model's bins the request actually carried.
+        model_bins:
+          type: integer
+          description: How many bins the model uses. A falling ratio is a drift signal.
+        calibration_warning:
+          type: string
+          description: The model's measured accuracy, stated with every prediction.
+    ModelInfo:
+      type: object
+      properties:
+        model: { type: string }
+        classes:
+          type: array
+          items: { type: string }
+        features: { type: integer }
+        kmer:
+          type: object
+          properties:
+            k: { type: integer }
+            bits: { type: integer }
+            min_count: { type: integer }
+            min_quality: { type: integer }
+            normalisation: { type: string }
+        leave_one_pdo_out:
+          type: object
+          description: Measured with grouped cross-validation over PDO cheese identities.
+          properties:
+            balanced_accuracy: { type: number }
+            macro_f1: { type: number }
+            top_k: { type: integer }
+        calibration_warning: { type: string }
+    Health:
+      type: object
+      properties:
+        status: { type: string }
+        version: { type: string }
+        provider:
+          type: string
+          description: ONNX Runtime execution provider in use.
+          examples: ["CPUExecutionProvider"]
+        model: { type: string }
+    Error:
+      type: object
+      properties:
+        error: { type: string }

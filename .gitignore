@@ -53,3 +53,7 @@ third_party/
 *.tfstate
 *.tfstate.*
 .terraform.lock.hcl
+
+# dashboard request profiles: 5.5 MB of derived JSON, rebuilt by
+# py/scripts/export_dashboard_data.py --profiles
+web/public/data/profiles/

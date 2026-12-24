@@ -16,6 +16,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -37,6 +38,9 @@ func main() {
 		ortLib      = flag.String("onnxruntime", envOr("RINDAPI_ONNXRUNTIME", ""), "path to libonnxruntime.so")
 		maxBatch    = flag.Int("max-batch", 16, "profiles per inference batch")
 		maxWait     = flag.Duration("max-wait", time.Millisecond, "how long a batch waits to fill")
+		origins     = flag.String("allowed-origins", envOr("RINDAPI_ALLOWED_ORIGINS",
+			"http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"),
+			"comma-separated browser origins allowed to call this service")
 	)
 	flag.Parse()
 
@@ -80,12 +84,13 @@ func main() {
 	registry.MustRegister(prometheus.NewGoCollector(), prometheus.NewProcessCollector(prometheus.ProcessCollectorOpts{}))
 
 	server := &api.Server{
-		Spec:    spec,
-		Engine:  engine,
-		Log:     log,
-		Metrics: api.NewMetrics(registry),
-		Version: version,
-		Ready:   func() bool { return true },
+		AllowedOrigins: strings.Split(*origins, ","),
+		Spec:           spec,
+		Engine:         engine,
+		Log:            log,
+		Metrics:        api.NewMetrics(registry),
+		Version:        version,
+		Ready:          func() bool { return true },
 	}
 
 	httpServer := &http.Server{
