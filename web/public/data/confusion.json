@@ -1,0 +1,78 @@
+{
+ "classes": [
+  "PLCF",
+  "PLCL",
+  "PMCF",
+  "PMCL",
+  "PPC",
+  "PPNC",
+  "PPS"
+ ],
+ "counts": {
+  "PLCF": {
+   "PLCF": 11,
+   "PLCL": 2,
+   "PMCF": 0,
+   "PMCL": 0,
+   "PPC": 0,
+   "PPNC": 0,
+   "PPS": 1
+  },
+  "PLCL": {
+   "PLCF": 4,
+   "PLCL": 6,
+   "PMCF": 0,
+   "PMCL": 4,
+   "PPC": 0,
+   "PPNC": 0,
+   "PPS": 0
+  },
+  "PMCF": {
+   "PLCF": 6,
+   "PLCL": 0,
+   "PMCF": 8,
+   "PMCL": 0,
+   "PPC": 0,
+   "PPNC": 0,
+   "PPS": 0
+  },
+  "PMCL": {
+   "PLCF": 0,
+   "PLCL": 3,
+   "PMCF": 1,
+   "PMCL": 5,
+   "PPC": 1,
+   "PPNC": 4,
+   "PPS": 0
+  },
+  "PPC": {
+   "PLCF": 0,
+   "PLCL": 0,
+   "PMCF": 0,
+   "PMCL": 1,
+   "PPC": 10,
+   "PPNC": 3,
+   "PPS": 0
+  },
+  "PPNC": {
+   "PLCF": 0,
+   "PLCL": 0,
+   "PMCF": 0,
+   "PMCL": 4,
+   "PPC": 1,
+   "PPNC": 8,
+   "PPS": 1
+  },
+  "PPS": {
+   "PLCF": 1,
+   "PLCL": 0,
+   "PMCF": 0,
+   "PMCL": 2,
+   "PPC": 0,
+   "PPNC": 2,
+   "PPS": 9
+  }
+ },
+ "protocol": "leave-one-PDO-out, 44 groups, out-of-fold",
+ "model": "kmer_logreg_svd96"
+}

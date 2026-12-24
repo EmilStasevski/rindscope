@@ -1,0 +1,1580 @@
+{
+ "kmer_explained_variance": [
+  0.21265782892317756,
+  0.11238120813052202
+ ],
+ "lm_explained_variance": [
+  0.298218309879303,
+  0.2683064043521881
+ ],
+ "points": [
+  {
+   "run_accession": "ERR12064140",
+   "family": "PLCF",
+   "pdo_id": "AOP14",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 20.0,
+   "kmer": [
+    -125.36972332623618,
+    -38.39027514562005
+   ],
+   "lm": [
+    -0.23502275347709656,
+    -0.37458673119544983
+   ]
+  },
+  {
+   "run_accession": "ERR12065150",
+   "family": "PLCF",
+   "pdo_id": "AOP6",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 34.0,
+   "kmer": [
+    -136.0695176567867,
+    -24.383198538596435
+   ],
+   "lm": [
+    -0.1824881136417389,
+    -0.36133068799972534
+   ]
+  },
+  {
+   "run_accession": "ERR12064623",
+   "family": "PLCF",
+   "pdo_id": "AOP27",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 12.0,
+   "kmer": [
+    -122.27937234067261,
+    -38.87367734373427
+   ],
+   "lm": [
+    -0.20113122463226318,
+    -0.2977626621723175
+   ]
+  },
+  {
+   "run_accession": "ERR12065223",
+   "family": "PLCF",
+   "pdo_id": "AOP9",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 20.0,
+   "kmer": [
+    -111.39945162947573,
+    -53.86490778562294
+   ],
+   "lm": [
+    0.15160517394542694,
+    -0.2786063253879547
+   ]
+  },
+  {
+   "run_accession": "ERR12064565",
+   "family": "PLCF",
+   "pdo_id": "AOP26",
+   "predicted_family": "PPS",
+   "correct": false,
+   "ripening_days": 14.0,
+   "kmer": [
+    -76.45020363291562,
+    3.5739857960218746
+   ],
+   "lm": [
+    -0.20169048011302948,
+    -0.11938413232564926
+   ]
+  },
+  {
+   "run_accession": "ERR12064201",
+   "family": "PLCF",
+   "pdo_id": "AOP16",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 22.5,
+   "kmer": [
+    -130.79277735769907,
+    -39.21898245014083
+   ],
+   "lm": [
+    0.07838386297225952,
+    -0.2736659348011017
+   ]
+  },
+  {
+   "run_accession": "ERR12064131",
+   "family": "PLCF",
+   "pdo_id": "AOP13",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 16.0,
+   "kmer": [
+    -79.55278729168104,
+    -30.016378020573406
+   ],
+   "lm": [
+    0.522253155708313,
+    -0.08066387474536896
+   ]
+  },
+  {
+   "run_accession": "ERR12051340",
+   "family": "PLCF",
+   "pdo_id": "AOP10",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 11.0,
+   "kmer": [
+    -80.14385694469206,
+    -8.791620610754778
+   ],
+   "lm": [
+    -0.23042786121368408,
+    -0.2124677151441574
+   ]
+  },
+  {
+   "run_accession": "ERR12064179",
+   "family": "PLCF",
+   "pdo_id": "AOP15",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 21.0,
+   "kmer": [
+    -138.17050497755386,
+    -51.138918262108746
+   ],
+   "lm": [
+    -0.26929375529289246,
+    -0.28872549533843994
+   ]
+  },
+  {
+   "run_accession": "ERR12051644",
+   "family": "PLCF",
+   "pdo_id": "AOP21",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 11.0,
+   "kmer": [
+    -92.8795305966566,
+    12.84261844575665
+   ],
+   "lm": [
+    0.5404773950576782,
+    -0.16483786702156067
+   ]
+  },
+  {
+   "run_accession": "ERR12064493",
+   "family": "PLCF",
+   "pdo_id": "AOP23",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 11.0,
+   "kmer": [
+    -3.1411070844826936,
+    -10.576837964502358
+   ],
+   "lm": [
+    0.5383065342903137,
+    0.08352773636579514
+   ]
+  },
+  {
+   "run_accession": "ERR12064384",
+   "family": "PLCF",
+   "pdo_id": "AOP2",
+   "predicted_family": "PLCF",
+   "correct": true,
+   "ripening_days": 14.0,
+   "kmer": [
+    -94.30348580978651,
+    -35.4526792361561
+   ],
+   "lm": [
+    0.25711265206336975,
+    -0.050524745136499405
+   ]
+  },
+  {
+   "run_accession": "ERR12051519",
+   "family": "PLCF",
+   "pdo_id": "AOP17",
+   "predicted_family": "PLCL",
+   "correct": false,
+   "ripening_days": 30.0,
+   "kmer": [
+    -99.61065226196904,
+    -11.915971055640311
+   ],
+   "lm": [
+    0.44143134355545044,
+    -0.18555769324302673
+   ]
+  },
+  {
+   "run_accession": "ERR12051382",
+   "family": "PLCF",
+   "pdo_id": "AOP12",
+   "predicted_family": "PLCL",
+   "correct": false,
+   "ripening_days": 15.0,
+   "kmer": [
+    -96.32498962468917,
+    10.324045698135057
+   ],
+   "lm": [
+    -0.26616695523262024,
+    -0.3233887851238251
+   ]
+  },
+  {
+   "run_accession": "ERR12063998",
+   "family": "PLCL",
+   "pdo_id": "AOP8",
+   "predicted_family": "PLCL",
+   "correct": true,
+   "ripening_days": 23.0,
+   "kmer": [
+    -98.7821014748597,
+    -20.82275671080295
+   ],
+   "lm": [
+    0.31874415278434753,
+    -0.30527472496032715
+   ]
+  },
+  {
+   "run_accession": "ERR12065177",
+   "family": "PLCL",
+   "pdo_id": "AOP7",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 43.0,
+   "kmer": [
+    4.136760313007341,
+    -138.9477142591789
+   ],
+   "lm": [
+    -0.18358002603054047,
+    0.3500548005104065
+   ]
+  },
+  {
+   "run_accession": "ERR12065203",
+   "family": "PLCL",
+   "pdo_id": "AOP8",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 23.0,
+   "kmer": [
+    -95.48287860012815,
+    -95.53215102239574
+   ],
+   "lm": [
+    -0.27971476316452026,
+    -0.024022817611694336
+   ]
+  },
+  {
+   "run_accession": "ERR12063976",
+   "family": "PLCL",
+   "pdo_id": "AOP7",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 49.0,
+   "kmer": [
+    2.5109290762159318,
+    -55.32302234128454
+   ],
+   "lm": [
+    0.19370605051517487,
+    -0.19795773923397064
+   ]
+  },
+  {
+   "run_accession": "ERR12063991",
+   "family": "PLCL",
+   "pdo_id": "AOP8",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 16.0,
+   "kmer": [
+    -95.11984809592758,
+    -9.290155558901953
+   ],
+   "lm": [
+    0.264138400554657,
+    -0.2528860867023468
+   ]
+  },
+  {
+   "run_accession": "ERR12063981",
+   "family": "PLCL",
+   "pdo_id": "AOP7",
+   "predicted_family": "PLCL",
+   "correct": true,
+   "ripening_days": 29.0,
+   "kmer": [
+    -88.51126528842066,
+    -48.994920753666364
+   ],
+   "lm": [
+    0.17908360064029694,
+    -0.2580927908420563
+   ]
+  },
+  {
+   "run_accession": "ERR12063997",
+   "family": "PLCL",
+   "pdo_id": "AOP8",
+   "predicted_family": "PLCL",
+   "correct": true,
+   "ripening_days": 23.0,
+   "kmer": [
+    -96.86650769537329,
+    -33.34789428426765
+   ],
+   "lm": [
+    -0.19007693231105804,
+    -0.35159316658973694
+   ]
+  },
+  {
+   "run_accession": "ERR12065197",
+   "family": "PLCL",
+   "pdo_id": "AOP7",
+   "predicted_family": "PLCL",
+   "correct": true,
+   "ripening_days": 49.0,
+   "kmer": [
+    -36.620191910493396,
+    -128.4149948067196
+   ],
+   "lm": [
+    -0.2505797743797302,
+    0.25587236881256104
+   ]
+  },
+  {
+   "run_accession": "ERR12063992",
+   "family": "PLCL",
+   "pdo_id": "AOP8",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 16.0,
+   "kmer": [
+    -94.10279790652304,
+    -23.05020798926917
+   ],
+   "lm": [
+    -0.30453503131866455,
+    -0.3335636258125305
+   ]
+  },
+  {
+   "run_accession": "ERR12063963",
+   "family": "PLCL",
+   "pdo_id": "AOP7",
+   "predicted_family": "PLCL",
+   "correct": true,
+   "ripening_days": 34.0,
+   "kmer": [
+    -64.23802764483625,
+    -94.93554036232301
+   ],
+   "lm": [
+    -0.22919023036956787,
+    -0.2362390011548996
+   ]
+  },
+  {
+   "run_accession": "ERR12065211",
+   "family": "PLCL",
+   "pdo_id": "AOP8",
+   "predicted_family": "PLCL",
+   "correct": true,
+   "ripening_days": 23.0,
+   "kmer": [
+    -108.01180078318605,
+    -120.61558590108956
+   ],
+   "lm": [
+    0.1978352665901184,
+    -0.008281385526061058
+   ]
+  },
+  {
+   "run_accession": "ERR12063977",
+   "family": "PLCL",
+   "pdo_id": "AOP7",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 49.0,
+   "kmer": [
+    -2.920938064616168,
+    -49.9489741635934
+   ],
+   "lm": [
+    0.24099180102348328,
+    -0.2129814475774765
+   ]
+  },
+  {
+   "run_accession": "ERR12063990",
+   "family": "PLCL",
+   "pdo_id": "AOP8",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 23.0,
+   "kmer": [
+    -76.25658092929015,
+    -12.222994032459193
+   ],
+   "lm": [
+    0.2577013671398163,
+    -0.24664437770843506
+   ]
+  },
+  {
+   "run_accession": "ERR12065186",
+   "family": "PLCL",
+   "pdo_id": "AOP7",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 32.0,
+   "kmer": [
+    45.74803726870441,
+    -141.12087585471514
+   ],
+   "lm": [
+    0.1539320945739746,
+    0.20514138042926788
+   ]
+  },
+  {
+   "run_accession": "ERR12051674",
+   "family": "PMCF",
+   "pdo_id": "AOP22",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 42.0,
+   "kmer": [
+    -62.90148556931799,
+    -1.6815712806363254
+   ],
+   "lm": [
+    -0.17838133871555328,
+    -0.2418638914823532
+   ]
+  },
+  {
+   "run_accession": "ERR12051595",
+   "family": "PMCF",
+   "pdo_id": "AOP20",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 30.0,
+   "kmer": [
+    -88.02469440386125,
+    5.963455625119948
+   ],
+   "lm": [
+    0.3743939697742462,
+    -0.16958555579185486
+   ]
+  },
+  {
+   "run_accession": "ERR12065014",
+   "family": "PMCF",
+   "pdo_id": "AOP41",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 62.0,
+   "kmer": [
+    -108.64118800719928,
+    -10.865302982555473
+   ],
+   "lm": [
+    0.5413885712623596,
+    -0.09209796041250229
+   ]
+  },
+  {
+   "run_accession": "ERR12051349",
+   "family": "PMCF",
+   "pdo_id": "AOP11",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 33.0,
+   "kmer": [
+    -82.18601005238483,
+    46.36924642847983
+   ],
+   "lm": [
+    -0.22465506196022034,
+    -0.3362109661102295
+   ]
+  },
+  {
+   "run_accession": "ERR12051659",
+   "family": "PMCF",
+   "pdo_id": "AOP22",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 50.0,
+   "kmer": [
+    -87.65433555146953,
+    15.004247195151951
+   ],
+   "lm": [
+    0.3951874375343323,
+    -0.0546785369515419
+   ]
+  },
+  {
+   "run_accession": "ERR12064386",
+   "family": "PMCF",
+   "pdo_id": "AOP20",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 30.0,
+   "kmer": [
+    -46.45946354944061,
+    -71.72150417986857
+   ],
+   "lm": [
+    -0.07961312681436539,
+    -0.026965759694576263
+   ]
+  },
+  {
+   "run_accession": "ERR12065012",
+   "family": "PMCF",
+   "pdo_id": "AOP41",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 62.0,
+   "kmer": [
+    -121.59821883457496,
+    -16.7021999910816
+   ],
+   "lm": [
+    -0.1022968664765358,
+    -0.3661012351512909
+   ]
+  },
+  {
+   "run_accession": "ERR12051348",
+   "family": "PMCF",
+   "pdo_id": "AOP11",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 33.0,
+   "kmer": [
+    -86.20239582729117,
+    38.967965041585856
+   ],
+   "lm": [
+    -0.19399495422840118,
+    -0.34077775478363037
+   ]
+  },
+  {
+   "run_accession": "ERR12051660",
+   "family": "PMCF",
+   "pdo_id": "AOP22",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 50.0,
+   "kmer": [
+    -75.93737071206284,
+    6.785886750585883
+   ],
+   "lm": [
+    -0.1233963817358017,
+    -0.20218762755393982
+   ]
+  },
+  {
+   "run_accession": "ERR12051596",
+   "family": "PMCF",
+   "pdo_id": "AOP20",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 30.0,
+   "kmer": [
+    -80.31999423188245,
+    -18.905232013819287
+   ],
+   "lm": [
+    0.4048629105091095,
+    -0.16489039361476898
+   ]
+  },
+  {
+   "run_accession": "ERR12063800",
+   "family": "PMCF",
+   "pdo_id": "AOP41",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 62.0,
+   "kmer": [
+    -66.24430249330447,
+    23.092704265844386
+   ],
+   "lm": [
+    -0.15595810115337372,
+    -0.4407113790512085
+   ]
+  },
+  {
+   "run_accession": "ERR12064072",
+   "family": "PMCF",
+   "pdo_id": "AOP11",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 33.0,
+   "kmer": [
+    -49.754012802833195,
+    -24.167719351488117
+   ],
+   "lm": [
+    0.3690774440765381,
+    0.10000460594892502
+   ]
+  },
+  {
+   "run_accession": "ERR12064459",
+   "family": "PMCF",
+   "pdo_id": "AOP22",
+   "predicted_family": "PMCF",
+   "correct": true,
+   "ripening_days": 42.0,
+   "kmer": [
+    -45.481232800111435,
+    -48.30460305119555
+   ],
+   "lm": [
+    -0.07503949105739594,
+    -0.13494421541690826
+   ]
+  },
+  {
+   "run_accession": "ERR12051599",
+   "family": "PMCF",
+   "pdo_id": "AOP20",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 19.0,
+   "kmer": [
+    -84.04096940785222,
+    -9.499312042264881
+   ],
+   "lm": [
+    -0.22719499468803406,
+    -0.2951391339302063
+   ]
+  },
+  {
+   "run_accession": "ERR12064726",
+   "family": "PMCL",
+   "pdo_id": "AOP30",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 47.0,
+   "kmer": [
+    91.1510457196863,
+    -90.50184534420286
+   ],
+   "lm": [
+    -0.1515987366437912,
+    0.34905901551246643
+   ]
+  },
+  {
+   "run_accession": "ERR12064036",
+   "family": "PMCL",
+   "pdo_id": "AOP1",
+   "predicted_family": "PMCL",
+   "correct": true,
+   "ripening_days": 29.0,
+   "kmer": [
+    151.2115006299338,
+    -112.18507905178642
+   ],
+   "lm": [
+    -0.22476467490196228,
+    0.4637952148914337
+   ]
+  },
+  {
+   "run_accession": "ERR12051943",
+   "family": "PMCL",
+   "pdo_id": "AOP31",
+   "predicted_family": "PLCL",
+   "correct": false,
+   "ripening_days": 35.0,
+   "kmer": [
+    -33.94314074811424,
+    -40.74547629856066
+   ],
+   "lm": [
+    0.18820425868034363,
+    -0.22671253979206085
+   ]
+  },
+  {
+   "run_accession": "ERR12051551",
+   "family": "PMCL",
+   "pdo_id": "AOP19",
+   "predicted_family": "PMCL",
+   "correct": true,
+   "ripening_days": 19.0,
+   "kmer": [
+    -17.69971583734691,
+    69.32049574186061
+   ],
+   "lm": [
+    -0.13394302129745483,
+    -0.015435272827744484
+   ]
+  },
+  {
+   "run_accession": "ERR12051741",
+   "family": "PMCL",
+   "pdo_id": "AOP24",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 48.0,
+   "kmer": [
+    -13.596929787622289,
+    46.799596148402934
+   ],
+   "lm": [
+    0.25578880310058594,
+    -0.05245419591665268
+   ]
+  },
+  {
+   "run_accession": "ERR12064719",
+   "family": "PMCL",
+   "pdo_id": "AOP30",
+   "predicted_family": "PMCL",
+   "correct": true,
+   "ripening_days": 53.0,
+   "kmer": [
+    96.10048856886256,
+    -59.08850435911861
+   ],
+   "lm": [
+    -0.038757435977458954,
+    0.33295443654060364
+   ]
+  },
+  {
+   "run_accession": "ERR12064035",
+   "family": "PMCL",
+   "pdo_id": "AOP1",
+   "predicted_family": "PMCL",
+   "correct": true,
+   "ripening_days": 21.0,
+   "kmer": [
+    152.84507764264654,
+    -108.43896179011672
+   ],
+   "lm": [
+    -0.17389433085918427,
+    0.3117085099220276
+   ]
+  },
+  {
+   "run_accession": "ERR12051954",
+   "family": "PMCL",
+   "pdo_id": "AOP31",
+   "predicted_family": "PLCL",
+   "correct": false,
+   "ripening_days": 34.0,
+   "kmer": [
+    -54.0113466354926,
+    -31.25300734300069
+   ],
+   "lm": [
+    -0.21658457815647125,
+    -0.32460546493530273
+   ]
+  },
+  {
+   "run_accession": "ERR12051556",
+   "family": "PMCL",
+   "pdo_id": "AOP19",
+   "predicted_family": "PPC",
+   "correct": false,
+   "ripening_days": 21.0,
+   "kmer": [
+    -23.117764999025113,
+    115.72320210329065
+   ],
+   "lm": [
+    -0.1611120104789734,
+    -0.012865099124610424
+   ]
+  },
+  {
+   "run_accession": "ERR12051728",
+   "family": "PMCL",
+   "pdo_id": "AOP24",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 49.0,
+   "kmer": [
+    -26.99498990505002,
+    89.60310741496939
+   ],
+   "lm": [
+    0.18235059082508087,
+    -0.017967768013477325
+   ]
+  },
+  {
+   "run_accession": "ERR12064721",
+   "family": "PMCL",
+   "pdo_id": "AOP30",
+   "predicted_family": "PMCF",
+   "correct": false,
+   "ripening_days": 47.0,
+   "kmer": [
+    39.56596803608363,
+    -19.317049558213895
+   ],
+   "lm": [
+    0.5109620094299316,
+    0.3321904242038727
+   ]
+  },
+  {
+   "run_accession": "ERR12064037",
+   "family": "PMCL",
+   "pdo_id": "AOP1",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 29.0,
+   "kmer": [
+    184.2861686958337,
+    -133.78242780242758
+   ],
+   "lm": [
+    0.24738799035549164,
+    0.3390341103076935
+   ]
+  },
+  {
+   "run_accession": "ERR12064737",
+   "family": "PMCL",
+   "pdo_id": "AOP31",
+   "predicted_family": "PLCL",
+   "correct": false,
+   "ripening_days": 31.0,
+   "kmer": [
+    68.02803086665719,
+    -102.00484916242601
+   ],
+   "lm": [
+    -0.1798308789730072,
+    0.33180445432662964
+   ]
+  },
+  {
+   "run_accession": "ERR12051549",
+   "family": "PMCL",
+   "pdo_id": "AOP19",
+   "predicted_family": "PMCL",
+   "correct": true,
+   "ripening_days": 23.0,
+   "kmer": [
+    -39.45632778853857,
+    85.73267748939398
+   ],
+   "lm": [
+    -0.11960601806640625,
+    0.03672201186418533
+   ]
+  },
+  {
+   "run_accession": "ERR12064856",
+   "family": "PPC",
+   "pdo_id": "AOP35",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 105.0,
+   "kmer": [
+    224.1837000830811,
+    -47.7781199722101
+   ],
+   "lm": [
+    -0.170077845454216,
+    0.3712444305419922
+   ]
+  },
+  {
+   "run_accession": "ERR12063626",
+   "family": "PPC",
+   "pdo_id": "AOP34",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 264.0,
+   "kmer": [
+    17.90840352371358,
+    155.64650178330402
+   ],
+   "lm": [
+    0.39887553453445435,
+    0.005891148466616869
+   ]
+  },
+  {
+   "run_accession": "ERR12063686",
+   "family": "PPC",
+   "pdo_id": "AOP36",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 210.0,
+   "kmer": [
+    69.3818000238685,
+    136.54939578339318
+   ],
+   "lm": [
+    0.290895015001297,
+    0.03211890533566475
+   ]
+  },
+  {
+   "run_accession": "ERR12064854",
+   "family": "PPC",
+   "pdo_id": "AOP35",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 110.0,
+   "kmer": [
+    220.94252533896824,
+    -82.12231387035682
+   ],
+   "lm": [
+    -0.18533246219158173,
+    0.3339211046695709
+   ]
+  },
+  {
+   "run_accession": "ERR12063628",
+   "family": "PPC",
+   "pdo_id": "AOP34",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 243.0,
+   "kmer": [
+    35.77569398540519,
+    157.22224269028214
+   ],
+   "lm": [
+    -0.13924622535705566,
+    -0.09099571406841278
+   ]
+  },
+  {
+   "run_accession": "ERR12063688",
+   "family": "PPC",
+   "pdo_id": "AOP36",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 210.0,
+   "kmer": [
+    86.99443331570677,
+    135.7386149783848
+   ],
+   "lm": [
+    0.47897613048553467,
+    0.08566270023584366
+   ]
+  },
+  {
+   "run_accession": "ERR12063662",
+   "family": "PPC",
+   "pdo_id": "AOP35",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 90.0,
+   "kmer": [
+    55.58459629696071,
+    125.99268451274403
+   ],
+   "lm": [
+    0.14442628622055054,
+    0.012857935391366482
+   ]
+  },
+  {
+   "run_accession": "ERR12063610",
+   "family": "PPC",
+   "pdo_id": "AOP34",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 278.0,
+   "kmer": [
+    43.787350017168805,
+    146.4150495195327
+   ],
+   "lm": [
+    -0.23028124868869781,
+    -0.0554286353290081
+   ]
+  },
+  {
+   "run_accession": "ERR12063687",
+   "family": "PPC",
+   "pdo_id": "AOP36",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 210.0,
+   "kmer": [
+    82.56431095700901,
+    121.16307255136064
+   ],
+   "lm": [
+    0.31274905800819397,
+    0.01885293610394001
+   ]
+  },
+  {
+   "run_accession": "ERR12064855",
+   "family": "PPC",
+   "pdo_id": "AOP35",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 110.0,
+   "kmer": [
+    235.36625800831695,
+    -82.61415115382852
+   ],
+   "lm": [
+    -0.1949707716703415,
+    0.384425550699234
+   ]
+  },
+  {
+   "run_accession": "ERR12064841",
+   "family": "PPC",
+   "pdo_id": "AOP34",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 300.0,
+   "kmer": [
+    210.05408778119948,
+    48.724234821520916
+   ],
+   "lm": [
+    0.7710882425308228,
+    0.5063759684562683
+   ]
+  },
+  {
+   "run_accession": "ERR12063678",
+   "family": "PPC",
+   "pdo_id": "AOP36",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 210.0,
+   "kmer": [
+    45.47981874856644,
+    127.726935991819
+   ],
+   "lm": [
+    0.11794789135456085,
+    -0.014306517317891121
+   ]
+  },
+  {
+   "run_accession": "ERR12063646",
+   "family": "PPC",
+   "pdo_id": "AOP35",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 105.0,
+   "kmer": [
+    50.65594284121611,
+    109.73959119572038
+   ],
+   "lm": [
+    -0.5615436434745789,
+    -0.10413346439599991
+   ]
+  },
+  {
+   "run_accession": "ERR12063638",
+   "family": "PPC",
+   "pdo_id": "AOP34",
+   "predicted_family": "PPC",
+   "correct": true,
+   "ripening_days": 215.0,
+   "kmer": [
+    2.808124926069995,
+    148.4811020656732
+   ],
+   "lm": [
+    -0.22870150208473206,
+    -0.1372026950120926
+   ]
+  },
+  {
+   "run_accession": "ERR12063698",
+   "family": "PPNC",
+   "pdo_id": "AOP38",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 120.0,
+   "kmer": [
+    -12.255416230117678,
+    56.65865468912509
+   ],
+   "lm": [
+    -0.03624691441655159,
+    -0.21020567417144775
+   ]
+  },
+  {
+   "run_accession": "ERR12051852",
+   "family": "PPNC",
+   "pdo_id": "AOP28",
+   "predicted_family": "PPC",
+   "correct": false,
+   "ripening_days": 20.0,
+   "kmer": [
+    6.00367434149579,
+    106.54349936191876
+   ],
+   "lm": [
+    -0.42597272992134094,
+    -0.08470001071691513
+   ]
+  },
+  {
+   "run_accession": "ERR12064776",
+   "family": "PPNC",
+   "pdo_id": "AOP32",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 159.0,
+   "kmer": [
+    62.57738692420516,
+    53.114249715244206
+   ],
+   "lm": [
+    0.09282663464546204,
+    0.18543466925621033
+   ]
+  },
+  {
+   "run_accession": "ERR12064802",
+   "family": "PPNC",
+   "pdo_id": "AOP33",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 97.0,
+   "kmer": [
+    97.25162385043348,
+    30.148800620104122
+   ],
+   "lm": [
+    -0.3987804055213928,
+    0.4929088056087494
+   ]
+  },
+  {
+   "run_accession": "ERR12063902",
+   "family": "PPNC",
+   "pdo_id": "AOP5",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 21.0,
+   "kmer": [
+    44.91028343930187,
+    100.94051220113988
+   ],
+   "lm": [
+    -0.24221540987491608,
+    0.03677021339535713
+   ]
+  },
+  {
+   "run_accession": "ERR12065098",
+   "family": "PPNC",
+   "pdo_id": "AOP44",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 48.0,
+   "kmer": [
+    155.56546582741976,
+    30.249086902975613
+   ],
+   "lm": [
+    -0.00131791562307626,
+    0.5024904608726501
+   ]
+  },
+  {
+   "run_accession": "ERR12064663",
+   "family": "PPNC",
+   "pdo_id": "AOP29",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 21.0,
+   "kmer": [
+    115.11825665256353,
+    -32.07461939301658
+   ],
+   "lm": [
+    0.07156761735677719,
+    0.4063417315483093
+   ]
+  },
+  {
+   "run_accession": "ERR12064999",
+   "family": "PPNC",
+   "pdo_id": "AOP40",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 106.0,
+   "kmer": [
+    107.89551332425842,
+    30.485403218108505
+   ],
+   "lm": [
+    -0.2307845950126648,
+    0.4246104657649994
+   ]
+  },
+  {
+   "run_accession": "ERR12065035",
+   "family": "PPNC",
+   "pdo_id": "AOP42",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 58.0,
+   "kmer": [
+    227.18134349635713,
+    -99.34551832825618
+   ],
+   "lm": [
+    -0.20860420167446136,
+    0.43178269267082214
+   ]
+  },
+  {
+   "run_accession": "ERR12063708",
+   "family": "PPNC",
+   "pdo_id": "AOP38",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 120.0,
+   "kmer": [
+    -19.58453407086553,
+    37.980284015484614
+   ],
+   "lm": [
+    0.018589818850159645,
+    -0.2715437114238739
+   ]
+  },
+  {
+   "run_accession": "ERR12064646",
+   "family": "PPNC",
+   "pdo_id": "AOP28",
+   "predicted_family": "PPS",
+   "correct": false,
+   "ripening_days": 20.0,
+   "kmer": [
+    110.43984126983445,
+    -32.77117707072336
+   ],
+   "lm": [
+    -0.36665794253349304,
+    0.5057095289230347
+   ]
+  },
+  {
+   "run_accession": "ERR12064769",
+   "family": "PPNC",
+   "pdo_id": "AOP32",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 159.0,
+   "kmer": [
+    141.48459651080577,
+    41.126315594453196
+   ],
+   "lm": [
+    -0.34049275517463684,
+    0.45448318123817444
+   ]
+  },
+  {
+   "run_accession": "ERR12064800",
+   "family": "PPNC",
+   "pdo_id": "AOP33",
+   "predicted_family": "PPNC",
+   "correct": true,
+   "ripening_days": 99.0,
+   "kmer": [
+    48.40976525905804,
+    -2.3622632498004177
+   ],
+   "lm": [
+    -0.25869154930114746,
+    0.43871888518333435
+   ]
+  },
+  {
+   "run_accession": "ERR12065137",
+   "family": "PPNC",
+   "pdo_id": "AOP5",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": 32.0,
+   "kmer": [
+    63.82897322100171,
+    -45.98018978257597
+   ],
+   "lm": [
+    -0.22231531143188477,
+    0.30919426679611206
+   ]
+  },
+  {
+   "run_accession": "ERR12065068",
+   "family": "PPS",
+   "pdo_id": "AOP43",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": null,
+   "kmer": [
+    150.43230350060057,
+    -51.48320360404471
+   ],
+   "lm": [
+    -0.37191054224967957,
+    0.4093610346317291
+   ]
+  },
+  {
+   "run_accession": "ERR12064972",
+   "family": "PPS",
+   "pdo_id": "AOP4",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 60.0,
+   "kmer": [
+    -4.158953467737831,
+    67.03716287548659
+   ],
+   "lm": [
+    0.10328392684459686,
+    -0.09329653531312943
+   ]
+  },
+  {
+   "run_accession": "ERR12063690",
+   "family": "PPS",
+   "pdo_id": "AOP37",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 100.0,
+   "kmer": [
+    -100.9010403151536,
+    -1.9940645121308251
+   ],
+   "lm": [
+    -0.2782061696052551,
+    -0.28077852725982666
+   ]
+  },
+  {
+   "run_accession": "ERR12051535",
+   "family": "PPS",
+   "pdo_id": "AOP18",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 28.0,
+   "kmer": [
+    -21.222142925248566,
+    17.213602644114193
+   ],
+   "lm": [
+    0.12094031274318695,
+    -0.08627964556217194
+   ]
+  },
+  {
+   "run_accession": "ERR12064942",
+   "family": "PPS",
+   "pdo_id": "AOP39",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 150.0,
+   "kmer": [
+    -71.58767692636937,
+    -26.655218643922677
+   ],
+   "lm": [
+    0.19999925792217255,
+    -0.14081451296806335
+   ]
+  },
+  {
+   "run_accession": "ERR12051911",
+   "family": "PPS",
+   "pdo_id": "AOP3",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 50.0,
+   "kmer": [
+    -50.55890276450753,
+    43.414707301430134
+   ],
+   "lm": [
+    -0.16573885083198547,
+    -0.11609257757663727
+   ]
+  },
+  {
+   "run_accession": "ERR12064533",
+   "family": "PPS",
+   "pdo_id": "AOP25",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 29.0,
+   "kmer": [
+    174.21436173439682,
+    30.077160658354828
+   ],
+   "lm": [
+    0.38913610577583313,
+    0.45073479413986206
+   ]
+  },
+  {
+   "run_accession": "ERR12065066",
+   "family": "PPS",
+   "pdo_id": "AOP43",
+   "predicted_family": "PMCL",
+   "correct": false,
+   "ripening_days": null,
+   "kmer": [
+    130.56482408781267,
+    -47.48285426807869
+   ],
+   "lm": [
+    -0.44902142882347107,
+    0.41036349534988403
+   ]
+  },
+  {
+   "run_accession": "ERR12064968",
+   "family": "PPS",
+   "pdo_id": "AOP4",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 50.0,
+   "kmer": [
+    -19.53517716009596,
+    61.17414739307993
+   ],
+   "lm": [
+    -0.36224761605262756,
+    -0.11446499824523926
+   ]
+  },
+  {
+   "run_accession": "ERR12063691",
+   "family": "PPS",
+   "pdo_id": "AOP37",
+   "predicted_family": "PLCF",
+   "correct": false,
+   "ripening_days": 100.0,
+   "kmer": [
+    -103.29111694598485,
+    -0.6860155269963474
+   ],
+   "lm": [
+    -0.24570465087890625,
+    -0.26527467370033264
+   ]
+  },
+  {
+   "run_accession": "ERR12064253",
+   "family": "PPS",
+   "pdo_id": "AOP18",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 28.0,
+   "kmer": [
+    107.02378569009217,
+    -29.086180557956
+   ],
+   "lm": [
+    0.268383651971817,
+    0.22672683000564575
+   ]
+  },
+  {
+   "run_accession": "ERR12064962",
+   "family": "PPS",
+   "pdo_id": "AOP39",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 156.0,
+   "kmer": [
+    -87.42308018835146,
+    -0.668755049363322
+   ],
+   "lm": [
+    0.21871864795684814,
+    -0.1666930466890335
+   ]
+  },
+  {
+   "run_accession": "ERR12051910",
+   "family": "PPS",
+   "pdo_id": "AOP3",
+   "predicted_family": "PPS",
+   "correct": true,
+   "ripening_days": 50.0,
+   "kmer": [
+    -64.61066187364138,
+    42.74808268549203
+   ],
+   "lm": [
+    -0.25691843032836914,
+    -0.14960803091526031
+   ]
+  },
+  {
+   "run_accession": "ERR12064562",
+   "family": "PPS",
+   "pdo_id": "AOP25",
+   "predicted_family": "PPNC",
+   "correct": false,
+   "ripening_days": 26.0,
+   "kmer": [
+    132.8224399472892,
+    65.0461951253041
+   ],
+   "lm": [
+    0.5527907013893127,
+    0.40820494294166565
+   ]
+  }
+ ]
+}

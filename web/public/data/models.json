@@ -1,0 +1,106 @@
+{
+ "models": [
+  {
+   "name": "kmer_logreg_topk (served)",
+   "stage": "served",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.6326530612244897,
+   "macro_f1": 0.6380616414481833,
+   "log_loss": null,
+   "ece": null,
+   "features": 8192
+  },
+  {
+   "name": "kmer_logreg_svd96",
+   "stage": "k-mer counting",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.5816326530612246,
+   "macro_f1": 0.5893509171209032,
+   "log_loss": 1.4792266405292487,
+   "ece": 0.27510586451835134,
+   "features": null
+  },
+  {
+   "name": "kmer_svd64_hgb",
+   "stage": "k-mer counting",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.5306122448979592,
+   "macro_f1": 0.5331125956125956,
+   "log_loss": 2.176077035897914,
+   "ece": 0.3487318433865701,
+   "features": null
+  },
+  {
+   "name": "kmer_logreg_same_split",
+   "stage": "k-mer counting",
+   "protocol": "single grouped split (indicative only)",
+   "balanced_accuracy": 0.5158730158730159,
+   "macro_f1": 0.43333333333333335,
+   "log_loss": null,
+   "ece": null,
+   "features": null
+  },
+  {
+   "name": "lm_meanpool",
+   "stage": "genomic LM, frozen encoder",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.41836734693877553,
+   "macro_f1": 0.3823054238614011,
+   "log_loss": 1.679882595984272,
+   "ece": 0.11421810257799772,
+   "features": null
+  },
+  {
+   "name": "lm_logreg_mean",
+   "stage": "genomic LM, frozen encoder",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.3979591836734694,
+   "macro_f1": 0.33833039547325267,
+   "log_loss": 1.7171537273510058,
+   "ece": 0.1600736308715946,
+   "features": null
+  },
+  {
+   "name": "lm_attention_mil",
+   "stage": "genomic LM, frozen encoder",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.3469387755102041,
+   "macro_f1": 0.3307010449867593,
+   "log_loss": 1.9943636967795164,
+   "ece": 0.22689694713573064,
+   "features": null
+  },
+  {
+   "name": "lora_attention_mil",
+   "stage": "genomic LM, LoRA fine-tuned",
+   "protocol": "single grouped split (indicative only)",
+   "balanced_accuracy": 0.3333333333333333,
+   "macro_f1": 0.13247863247863248,
+   "log_loss": null,
+   "ece": null,
+   "features": null
+  },
+  {
+   "name": "depth_only_logreg",
+   "stage": "k-mer counting",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.19387755102040813,
+   "macro_f1": 0.11363287625371407,
+   "log_loss": 2.065320406509766,
+   "ece": 0.0671713852397453,
+   "features": null
+  },
+  {
+   "name": "dummy_most_frequent",
+   "stage": "k-mer counting",
+   "protocol": "leave-one-PDO-out (44 folds)",
+   "balanced_accuracy": 0.0,
+   "macro_f1": 0.0,
+   "log_loss": 27.631021115928544,
+   "ece": 1.0,
+   "features": null
+  }
+ ],
+ "note": "Protocols differ. The LoRA rows are one grouped split, not 44 folds, and are not comparable to the rest; they are shown because leaving a negative result out would misrepresent what was tried.",
+ "chance_level": 0.14285714285714285
+}
