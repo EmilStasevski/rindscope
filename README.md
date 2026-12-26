@@ -1,5 +1,7 @@
 # rindscope
 
+*[Deutsche Fassung](README.de.md) · This file is the English version.*
+
 Predicting a cheese's family from the k-mer composition of its microbiome, end to end: a Rust
 sketcher, models in Python, a Go inference service on ONNX Runtime, a TypeScript dashboard, and the
 Snowflake and CI/CD scaffolding around them.
@@ -145,6 +147,8 @@ ENA project **PRJEB64600** (MetaPDOcheese), 16S rRNA amplicon, public. A 98-run 
 this repository.
 
 ## Zusammenfassung (DE)
+
+*Die vollständige deutsche Fassung dieses Dokuments steht in [README.de.md](README.de.md).*
 
 **rindscope** sagt die Käsefamilie aus dem Mikrobiom-Profil einer Käseprobe voraus. Die Pipeline
 umfasst einen Rust-K-mer-Sketcher (6 881 Mbase in 7,3 s, 446 MB RSS), klassische und
