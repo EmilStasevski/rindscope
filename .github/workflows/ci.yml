@@ -47,10 +47,16 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.13"
-      - run: uv pip install --system -e ".[dev]"
-      - run: ruff check .
-      - run: ruff format --check .
-      - run: pytest -q -m "not gpu"
+      # setup-uv installs a managed 3.13 but no environment, and `uv pip install
+      # --system` then looks for a *system* Python the runner does not have:
+      # "No system Python installation found for Python 3.13". An explicit venv
+      # is what the managed interpreter is for. The binaries are called by path
+      # rather than through `uv run`, which would re-resolve the project.
+      - run: uv venv
+      - run: uv pip install -e ".[dev]"
+      - run: .venv/bin/ruff check .
+      - run: .venv/bin/ruff format --check .
+      - run: .venv/bin/pytest -q -m "not gpu"
 
   web:
     runs-on: ubuntu-latest
