@@ -10,29 +10,34 @@ Snowflake and CI/CD scaffolding around them.
 LoRA fine-tuned, lost to a logistic regression over hashed k-mer counts. That is written up rather
 than buried, because with 98 samples it is the result the data supports.
 
-```
-reads (FASTQ.gz, streamed)
-   │
-   ├─ [Rust]   rindkmer: canonical k-mer sketching, quality-masked, hashed to 2^20 bins
-   │           6 881 Mbase in 7.3 s · 446 MB peak RSS · sparse Parquet out
-   │
-   ├─ [Python] baseline: logistic regression over k-mer abundances        63.3% balanced acc
-   │           genomic LM (DNABERT-S) + attention MIL, frozen and LoRA    41.8% / 33.3%
-   │           ONNX export, verified against sklearn to 2.4e-07
-   │
-   ├─ [Go]     rindapi: POST /predict on ONNX Runtime, batched
-   │           p50 4.9 ms · 1 659 req/s · Prometheus · drift signal · CORS
-   │
-   ├─ [SQL]    Snowflake schema, views and data tests (written, not applied)
-   │
-   └─ [TS]     dashboard: cohort explorer, model comparison, sample map, attention
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-dark.svg">
+  <img alt="rindscope pipeline: a Rust k-mer sketcher at 6 881 Mbase in 7.3 s and 446 MB peak RSS, Python models reaching 63.3% balanced accuracy where the genomic language model reached 41.8% and 33.3%, a Go inference service at p50 4.94 ms and 1 659 requests per second, and a TypeScript dashboard." src="docs/img/pipeline-light.svg" width="100%">
+</picture>
 
 ## What it does, honestly
 
 Given a cheese microbiome sample's k-mer profile, it predicts which of **seven PDO cheese families**
-the sample came from — pressed-cooked (the Swiss type: Comté, Beaufort), pressed-uncooked,
-blue-veined, soft bloomy-rind, soft washed-rind, lactic fresh and lactic ripened.
+the sample came from. The families are the source study's own technological classes:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/families-dark.svg">
+  <img alt="The seven classes, 14 samples each: PPC hard cooked (the Swiss type), PPNC uncooked pressed, PPS internal blue mould, PMCF soft bloomy rind, PMCL soft washed rind, PLCF lactic bloomy rind, PLCL lactic washed rind." src="docs/img/families-light.svg" width="100%">
+</picture>
+
+| Code | Family | Coagulation |
+| --- | --- | --- |
+| `PPC` | hard cooked — the Swiss type: Comté, Beaufort, Gruyère | rennet |
+| `PPNC` | uncooked pressed, semihard | rennet |
+| `PPS` | internal blue mould | rennet |
+| `PMCF` | soft bloomy rind | rennet |
+| `PMCL` | soft washed rind | rennet |
+| `PLCF` | lactic bloomy rind | acid |
+| `PLCL` | lactic washed rind | acid |
+
+The eyes in the `PPC` drawing are what that family's propionic starters produce. The glosses are
+quoted from the source study; the drawings are schematic, because MetaPDOcheese anonymises its 44
+cheeses and no sample can honestly be shown as a named one.
 
 **Measured: 63.3% balanced accuracy, macro F1 63.8%**, against a 14.3% chance level, under
 leave-one-PDO-out cross-validation over 44 distinct cheeses. No model ever scored a cheese it had

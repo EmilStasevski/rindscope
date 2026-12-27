@@ -57,6 +57,9 @@ jobs:
       - run: .venv/bin/ruff check .
       - run: .venv/bin/ruff format --check .
       - run: .venv/bin/pytest -q -m "not gpu"
+      # The README figures quote measured numbers and are generated from the model sidecar,
+      # so a stale SVG is a figure that disagrees with the repository it illustrates.
+      - run: .venv/bin/python scripts/make_figures.py --check
 
   web:
     runs-on: ubuntu-latest

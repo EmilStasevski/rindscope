@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="448" viewBox="0 0 1008 448" role="img" aria-label="The seven PDO cheese families the model classifies, drawn schematically: PPC hard cooked, PPNC uncooked pressed, PPS internal blue mould, PMCF soft bloomy rind, PMCL soft washed rind, PLCF lactic bloomy rind, PLCL lactic washed rind. Fourteen samples each.">
+<rect width="1008" height="448" fill="#f9f9f9" rx="10"/>
+<text x="28" y="36" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="20" font-weight="600" text-anchor="start">The seven classes</text>
+<text x="28" y="58" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="start">14 samples each, 98 in total, drawn from 44 anonymised PDO cheeses. Chance level is 14.3%.</text>
+<rect x="28" y="92" width="222" height="134" rx="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+<rect x="96.0" y="117.0" width="86" height="54" rx="6" fill="#e8d49b" stroke="#b39566" stroke-width="5"/>
+<circle cx="117.0" cy="138" r="6" fill="#d6bf84" stroke="#b39566" stroke-width="1" stroke-opacity="0.45"/>
+<circle cx="137.0" cy="152" r="8" fill="#d6bf84" stroke="#b39566" stroke-width="1" stroke-opacity="0.45"/>
+<circle cx="159.0" cy="140" r="5.5" fill="#d6bf84" stroke="#b39566" stroke-width="1" stroke-opacity="0.45"/>
+<circle cx="147.0" cy="133" r="4" fill="#d6bf84" stroke="#b39566" stroke-width="1" stroke-opacity="0.45"/>
+<text x="139.0" y="196" fill="#191919" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="14" font-weight="700" text-anchor="middle">PPC</text>
+<text x="139.0" y="214" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="middle">hard cooked</text>
+<text x="139.0" y="230" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="400" text-anchor="middle">the Swiss type</text>
+<rect x="266" y="92" width="222" height="134" rx="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+<rect x="334.0" y="117.0" width="86" height="54" rx="6" fill="#e8d49b" stroke="#b39566" stroke-width="5"/>
+<text x="377.0" y="196" fill="#191919" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="14" font-weight="700" text-anchor="middle">PPNC</text>
+<text x="377.0" y="214" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="middle">uncooked pressed</text>
+<text x="377.0" y="230" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="400" text-anchor="middle">semihard</text>
+<rect x="504" y="92" width="222" height="134" rx="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+<clipPath id="veins615144"><path d="M571.0 144 L651.0 116 L651.0 172 Z"/></clipPath>
+<path d="M571.0 144 L651.0 116 L651.0 172 Z" fill="#f3e7c4" stroke="#b39566" stroke-width="4" stroke-linejoin="round"/>
+<g clip-path="url(#veins615144)">
+<path d="M601.0 142 Q615.0 132.0 629.0 132" fill="none" stroke="#5b6b7a" stroke-width="2" stroke-linecap="round"/>
+<path d="M609.0 150 Q624.0 147.0 639.0 154" fill="none" stroke="#5b6b7a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M619.0 136 Q631.0 127.0 643.0 128" fill="none" stroke="#5b6b7a" stroke-width="2" stroke-linecap="round"/>
+<path d="M621.0 158 Q632.0 155.0 643.0 162" fill="none" stroke="#5b6b7a" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<text x="615.0" y="196" fill="#191919" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="14" font-weight="700" text-anchor="middle">PPS</text>
+<text x="615.0" y="214" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="middle">internal blue mould</text>
+<text x="615.0" y="230" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="400" text-anchor="middle">veined</text>
+<rect x="742" y="92" width="222" height="134" rx="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+<ellipse cx="853.0" cy="144" rx="43.5" ry="29.5" fill="none" stroke="#b39566" stroke-width="1" stroke-opacity="0.55"/>
+<ellipse cx="853.0" cy="144" rx="40" ry="26" fill="#f3e7c4" stroke="#f2efe6" stroke-width="7"/>
+<ellipse cx="853.0" cy="144" rx="27" ry="15" fill="none" stroke="#f2efe6" stroke-width="1.5" stroke-opacity="0.5"/>
+<text x="853.0" y="196" fill="#191919" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="14" font-weight="700" text-anchor="middle">PMCF</text>
+<text x="853.0" y="214" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="middle">soft bloomy rind</text>
+<text x="853.0" y="230" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="400" text-anchor="middle">rennet-set</text>
+<rect x="28" y="242" width="222" height="134" rx="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+<ellipse cx="139.0" cy="294" rx="40" ry="26" fill="#f3e7c4" stroke="#d98841" stroke-width="7"/>
+<ellipse cx="139.0" cy="294" rx="27" ry="15" fill="none" stroke="#d98841" stroke-width="1.5" stroke-opacity="0.5"/>
+<text x="139.0" y="346" fill="#191919" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="14" font-weight="700" text-anchor="middle">PMCL</text>
+<text x="139.0" y="364" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="middle">soft washed rind</text>
+<text x="139.0" y="380" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="400" text-anchor="middle">rennet-set</text>
+<rect x="266" y="242" width="222" height="134" rx="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+<rect x="334.0" y="274" width="86" height="40" rx="20" fill="none" stroke="#b39566" stroke-width="1" stroke-opacity="0.55"/>
+<rect x="337.0" y="277" width="80" height="34" rx="17" fill="#f7f2e4" stroke="#f2efe6" stroke-width="6"/>
+<path d="M343.0 283 h68" stroke="#595959" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
+<path d="M343.0 305 h68" stroke="#595959" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
+<text x="377.0" y="346" fill="#191919" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="14" font-weight="700" text-anchor="middle">PLCF</text>
+<text x="377.0" y="364" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="middle">lactic bloomy rind</text>
+<text x="377.0" y="380" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="400" text-anchor="middle">acid-set</text>
+<rect x="504" y="242" width="222" height="134" rx="8" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+<rect x="585.0" y="272" width="60" height="44" rx="8" fill="#f7f2e4" stroke="#d98841" stroke-width="6"/>
+<ellipse cx="615.0" cy="272" rx="30" ry="7" fill="#d98841" fill-opacity="0.85"/>
+<text x="615.0" y="346" fill="#191919" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="14" font-weight="700" text-anchor="middle">PLCL</text>
+<text x="615.0" y="364" fill="#191919" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="middle">lactic washed rind</text>
+<text x="615.0" y="380" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="400" text-anchor="middle">acid-set</text>
+<text x="28" y="398" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">Schematic illustrations of the technological classes, not photographs and not dataset samples: MetaPDOcheese anonymises its 44 cheeses, so no sample</text>
+<text x="28" y="416" fill="#666666" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">can be shown as a named cheese. Family glosses are quoted from Irlinger et al., ISME Communications 4(1) ycae095 (2024).</text>
+</svg>

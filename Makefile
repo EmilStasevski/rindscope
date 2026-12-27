@@ -76,6 +76,10 @@ dashboard-data: ## Rebuild the dashboard's JSON (reuses cached cross-validation)
 export: ## Re-export the ONNX model (about 12 min: 44 folds of feature selection)
 	cd py && .venv/bin/python scripts/export_onnx.py --top-k 8192
 
+.PHONY: figures
+figures: ## Regenerate the README figures (light and dark SVG, stdlib only)
+	python3 py/scripts/make_figures.py
+
 # --- running ----------------------------------------------------------------
 
 .PHONY: up

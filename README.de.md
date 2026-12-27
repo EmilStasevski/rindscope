@@ -11,31 +11,33 @@ eingefroren wie auch nach LoRA-Feinabstimmung — einer logistischen Regression 
 K-mer-Häufigkeiten. Das wird hier dokumentiert statt verschwiegen, denn bei 98 Proben ist es das
 Ergebnis, das die Daten hergeben.
 
-```
-Reads (FASTQ.gz, gestreamt)
-   │
-   ├─ [Rust]   rindkmer: kanonisches K-mer-Sketching, qualitätsmaskiert, gehasht auf 2^20 Bins
-   │           6 881 Mbase in 7,3 s · 446 MB Spitzen-RSS · dünnbesetztes Parquet
-   │
-   ├─ [Python] Baseline: logistische Regression auf K-mer-Häufigkeiten       63,3 % ausgew. Genauigk.
-   │           Genomisches LM (DNABERT-S) + Attention-MIL, eingefroren/LoRA  41,8 % / 33,3 %
-   │           ONNX-Export, gegen scikit-learn auf 2,4e-07 verifiziert
-   │
-   ├─ [Go]     rindapi: POST /predict auf ONNX Runtime, mit Batching
-   │           p50 4,9 ms · 1 659 Anfragen/s · Prometheus · Drift-Signal · CORS
-   │
-   ├─ [SQL]    Snowflake: Schema, Views und Datentests (geschrieben, nicht angewendet)
-   │
-   └─ [TS]     Dashboard: Kohortenansicht, Modellvergleich, Probenkarte, Attention
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-dark.svg">
+  <img alt="Die rindscope-Pipeline: ein K-mer-Sketcher in Rust mit 6 881 Mbase in 7,3 s und 446 MB Spitzen-RSS, Modelle in Python mit 63,3 % ausgewogener Genauigkeit gegenüber 41,8 % und 33,3 % beim genomischen Sprachmodell, ein Go-Inferenzdienst mit p50 4,94 ms und 1 659 Anfragen/s sowie ein TypeScript-Dashboard." src="docs/img/pipeline-light.svg" width="100%">
+</picture>
 
 ## Was es leistet — ehrlich betrachtet
 
 Aus dem K-mer-Profil einer Käse-Mikrobiomprobe sagt das System vorher, aus welcher von **sieben
-Käsefamilien mit geschützter Ursprungsbezeichnung (g.U./PDO)** die Probe stammt: Hartkäse mit
-erhitztem Bruch (der Schweizer Typ: Comté, Beaufort), Hartkäse mit nicht erhitztem Bruch,
-Blauschimmelkäse, Weichkäse mit Weißschimmelrinde, Weichkäse mit Rotschmiere, Frischkäse mit
-Milchsäuregerinnung und gereifter Säuerungskäse.
+Käsefamilien mit geschützter Ursprungsbezeichnung (g.U./PDO)** die Probe stammt. Die Familien sind
+die technologischen Klassen der Originalstudie:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/families-dark.svg">
+  <img alt="Die sieben Klassen mit je 14 Proben: PPC Hartkäse mit erhitztem Bruch (der Schweizer Typ), PPNC gepresster Käse mit nicht erhitztem Bruch, PPS Blauschimmelkäse, PMCF Weichkäse mit Weißschimmelrinde, PMCL Weichkäse mit Rotschmiere, PLCF säuregerinnter Käse mit Weißschimmelrinde, PLCL säuregerinnter Käse mit Rotschmiere." src="docs/img/families-light.svg" width="100%">
+</picture>
+
+| Code | Familie | Gerinnung |
+| --- | --- | --- |
+| `PPC` | Hartkäse, erhitzter Bruch — der Schweizer Typ: Comté, Beaufort, Gruyère | Lab |
+| `PPNC` | gepresster Käse, nicht erhitzter Bruch (halbhart) | Lab |
+| `PPS` | Blauschimmelkäse (innen geschimmelt) | Lab |
+| `PMCF` | Weichkäse mit Weißschimmelrinde | Lab |
+| `PMCL` | Weichkäse mit Rotschmiere | Lab |
+| `PLCF` | säuregerinnter Käse mit Weißschimmelrinde | Säure |
+| `PLCL` | säuregerinnter Käse mit Rotschmiere | Säure |
+
+Die Lochbildung in der PPC-Zeichnung stammt von den Propionsäurebakterien dieser Familie.
 
 **Gemessen: 63,3 % ausgewogene Genauigkeit, Makro-F1 63,8 %** gegenüber einem Zufallsniveau von
 14,3 %, validiert mit Leave-one-PDO-out-Kreuzvalidierung über 44 verschiedene Käsesorten. Kein

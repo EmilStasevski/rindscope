@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="596" viewBox="0 0 980 596" role="img" aria-label="rindscope pipeline: Rust k-mer sketching, Python models, Go inference service, TypeScript dashboard, with the measured numbers for each stage">
+<rect width="980" height="596" fill="#0b0b0b" rx="10"/>
+<text x="28" y="34" fill="#efefef" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="20" font-weight="600" text-anchor="start">rindscope</text>
+<text x="28" y="56" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="13" font-weight="400" text-anchor="start">FASTQ.gz reads in, one of 7 PDO cheese families out (k=21, 2^20 bins)</text>
+<text x="952" y="34" fill="#efefef" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="15" font-weight="600" text-anchor="end">63.3% balanced accuracy</text>
+<text x="952" y="56" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="end">leave-one-PDO-out, 44 cheeses, 14.3% chance</text>
+<rect x="28" y="86" width="924" height="92" rx="8" fill="#191919" stroke="#3a3a3a" stroke-width="1"/>
+<path d="M28 94 h2 a2 2 0 0 1 2 2 v72 a2 2 0 0 1 -2 2 h-2 z" fill="#e76624"/>
+<text x="48" y="112" fill="#e76624" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="700" text-anchor="start">Rust</text>
+<text x="48" y="134" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="16" font-weight="600" text-anchor="start">rindkmer</text>
+<text x="48" y="154" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">canonical k-mer sketching, quality-masked</text>
+<text x="48" y="170" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">streaming, rayon, hashed to 2^20 bins</text>
+<text x="932" y="116" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">6 881 Mbase in 7.3 s</text>
+<text x="932" y="134" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">446 MB peak RSS</text>
+<text x="932" y="152" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">73% of it is gzip</text>
+<path d="M74 178 v10 m-4 -4 l4 4 l4 -4" fill="none" stroke="#474747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="192" width="924" height="92" rx="8" fill="#191919" stroke="#3a3a3a" stroke-width="1"/>
+<path d="M28 200 h2 a2 2 0 0 1 2 2 v72 a2 2 0 0 1 -2 2 h-2 z" fill="#338ced"/>
+<text x="48" y="218" fill="#338ced" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="700" text-anchor="start">Python</text>
+<text x="48" y="240" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="16" font-weight="600" text-anchor="start">models</text>
+<text x="48" y="260" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">logistic regression over k-mer abundances</text>
+<text x="48" y="276" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">DNABERT-S + attention MIL, frozen and LoRA</text>
+<text x="932" y="222" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">63.3% balanced acc</text>
+<text x="932" y="240" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">LM lost: 41.8% / 33.3%</text>
+<text x="932" y="258" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">ONNX = sklearn to 2.4e-07</text>
+<path d="M74 284 v10 m-4 -4 l4 4 l4 -4" fill="none" stroke="#474747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="298" width="924" height="92" rx="8" fill="#191919" stroke="#3a3a3a" stroke-width="1"/>
+<path d="M28 306 h2 a2 2 0 0 1 2 2 v72 a2 2 0 0 1 -2 2 h-2 z" fill="#00a888"/>
+<text x="48" y="324" fill="#00a888" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="700" text-anchor="start">Go</text>
+<text x="48" y="346" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="16" font-weight="600" text-anchor="start">rindapi</text>
+<text x="48" y="366" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">POST /predict on ONNX Runtime, batched</text>
+<text x="48" y="382" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">Prometheus, drift signal, graceful shutdown</text>
+<text x="932" y="328" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">p50 4.94 ms</text>
+<text x="932" y="346" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">1 659 req/s</text>
+<text x="932" y="364" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">8 192 features served</text>
+<path d="M74 390 v10 m-4 -4 l4 4 l4 -4" fill="none" stroke="#474747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="404" width="924" height="92" rx="8" fill="#191919" stroke="#3a3a3a" stroke-width="1"/>
+<path d="M28 412 h2 a2 2 0 0 1 2 2 v72 a2 2 0 0 1 -2 2 h-2 z" fill="#d28e05"/>
+<text x="48" y="430" fill="#d28e05" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="11" font-weight="700" text-anchor="start">TypeScript</text>
+<text x="48" y="452" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="16" font-weight="600" text-anchor="start">dashboard</text>
+<text x="48" y="472" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">cohort explorer, model comparison, attention</text>
+<text x="48" y="488" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">client generated from api/openapi.yaml</text>
+<text x="932" y="434" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">5 views</text>
+<text x="932" y="452" fill="#efefef" font-family='ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace' font-size="12" font-weight="400" text-anchor="end">CI fails on client drift</text>
+<text x="28" y="528" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">Snowflake schema, views and data tests are written and validated but never applied: that needs an account.</text>
+<text x="28" y="548" fill="#9c9c9c" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' font-size="12" font-weight="400" text-anchor="start">Every number here is measured on one machine and recorded with its method in docs/results.md.</text>
+</svg>
